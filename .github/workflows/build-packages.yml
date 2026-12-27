@@ -1,12 +1,20 @@
 name: Build packages
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Pacchetti da costruire
+        required: true
+        default: all
+        type: choice
+        options: [all, linux, arch, desktop]
   push:
     tags: ["v*"]
 permissions:
   contents: read
 jobs:
   linux:
+    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'linux'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,13 +24,16 @@ jobs:
         run: |
           bash scripts/build_deb.sh
           bash scripts/build_rpm.sh
-          mkdir -p dist-packages
-          cp ./*.deb ./*.rpm dist-packages/
       - uses: actions/upload-artifact@v4
         with:
-          name: GalileVi-linux-packages
-          path: dist-packages/*
+          name: GalileVi-deb-package
+          path: ./*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalileVi-rpm-package
+          path: ./*.rpm
   arch:
+    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'arch'
     runs-on: ubuntu-latest
     container: archlinux:latest
     steps:
@@ -41,6 +52,7 @@ jobs:
           name: GalileVi-arch-package
           path: dist-packages/*
   desktop:
+    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'desktop'
     strategy:
       fail-fast: false
       matrix:
