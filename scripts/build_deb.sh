@@ -2,10 +2,10 @@
 # Build .deb per Debian/Ubuntu/Linux Mint da sorgenti GalileVi
 set -e
 
-SRC="${HOME}/GalileVi"
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${SRC}/build_deb"
 PKG_NAME="galilevi"
-MAINTAINER="Mario Moles <mario.moles@example.com>"
+MAINTAINER="Mario Moles"
 DESCRIPTION_SHORT="Editor LilyPond avanzato con visualizzatore PDF e MIDI"
 
 # 1) Verifica VERSION e dpkg-deb
@@ -35,7 +35,7 @@ mkdir -p "${OUT}/${PKG_NAME}/usr/share/icons/hicolor/256x256/apps"
 
 # 3) Copia i file dell'app
 echo "[i] Copio file in /opt/GalileVi/"
-for item in main.py requirements.txt gui.ly README.md MANUALE.md MANUAL.md VERSION splash.jpg galilevi_icon.png lilyeditor/; do
+for item in main.py requirements.txt gui.ly README.md MANUALE.md MANUAL.md LICENSE VERSION splash.jpg galilevi_icon.png galilevi.desktop lilyeditor/ scripts/; do
     if [ -e "${SRC}/${item}" ]; then
         cp -r "${SRC}/${item}" "${OUT}/${PKG_NAME}/opt/GalileVi/"
     fi
@@ -63,11 +63,11 @@ Section: sound
 Priority: optional
 Architecture: all
 Installed-Size: ${INSTALLED_KB}
-Depends: python3, python3-pyqt6, python3-fitz | python3-pymupdf, python3-mido
+Depends: python3, python3-pyqt6, python3-fitz | python3-pymupdf, python3-mido, python3-pil
 Recommends: lilypond, fluidsynth, python3-rtmidi
 Suggests: timidity
 Maintainer: ${MAINTAINER}
-Homepage: https://github.com/mariomoles/galilevi
+Homepage: https://github.com/oiram73/galilevi
 Description: ${DESCRIPTION_SHORT}
  GalileVi e' un editor musicale avanzato per LilyPond, progettato per
  la chitarra classica. Include:

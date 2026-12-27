@@ -1,0 +1,65 @@
+name: Build packages
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev rpm
+      - name: Build deb and rpm
+        run: |
+          bash scripts/build_deb.sh
+          bash scripts/build_rpm.sh
+          mkdir -p dist-packages
+          cp ./*.deb ./*.rpm dist-packages/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalileVi-linux-packages
+          path: dist-packages/*
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: windows
+          - os: macos-latest
+            label: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Make icons
+        shell: bash
+        run: |
+          python - << 'PY'
+          from PIL import Image
+          im = Image.open("galilevi_icon.png").convert("RGBA")
+          im.save("galilevi.ico", sizes=[(256,256),(128,128),(64,64),(32,32),(16,16)])
+          im.save("galilevi.icns")
+          PY
+      - name: Build app
+        run: python -m PyInstaller --noconfirm --clean galilevi.spec
+      - name: Package Windows
+        if: matrix.label == 'windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist/GalileVi -DestinationPath GalileVi-windows.zip
+      - name: Package macOS
+        if: matrix.label == 'macos'
+        run: ditto -c -k --sequesterRsrc --keepParent dist/GalileVi.app GalileVi-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalileVi-${{ matrix.label }}
+          path: GalileVi-${{ matrix.label }}.zip

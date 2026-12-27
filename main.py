@@ -11,6 +11,12 @@ os.environ.setdefault("QT_QPA_PLATFORMTHEME", "kde")
 
 # Se non siamo nel virtual environment e questo esiste, ri-esegui con il python del venv
 venv_python = os.path.join(os.path.dirname(os.path.abspath(__file__)), "venv", "bin", "python")
+if getattr(sys, "frozen", False) and len(sys.argv) > 1 and os.path.basename(sys.argv[1]) in ("export_audio.py", "export_video.py", "musicxml_import.py"):
+    import runpy
+    script = sys.argv[1]
+    sys.argv = [script] + sys.argv[2:]
+    runpy.run_path(script, run_name="__main__")
+    raise SystemExit(0)
 if (os.path.exists(venv_python)
         and sys.executable != venv_python
         and "GALILEVI_INSTALLED" not in os.environ):

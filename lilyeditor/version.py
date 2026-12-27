@@ -7,7 +7,7 @@ Versione di GalileVi, letta da piu' fonti in ordine di priorita':
 
 import os
 
-_FALLBACK_VERSION = "1.0.5"
+_FALLBACK_VERSION = "1.1.7"
 
 
 def get_version():
