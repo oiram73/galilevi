@@ -22,6 +22,24 @@ jobs:
         with:
           name: GalileVi-linux-packages
           path: dist-packages/*
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install tools
+        run: pacman -Sy --noconfirm base-devel git sudo
+      - uses: actions/checkout@v4
+      - name: Build Arch package
+        run: |
+          useradd -m builder
+          chown -R builder:builder .
+          su builder -c "bash scripts/build_arch.sh"
+          mkdir -p dist-packages
+          cp ./*.pkg.tar.zst dist-packages/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalileVi-arch-package
+          path: dist-packages/*
   desktop:
     strategy:
       fail-fast: false
