@@ -32,3 +32,7 @@ python main.py
 ## License
 
 GalileVi is free software released under the GNU General Public License, version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
+
+## Support GalileVi
+
+If GalileVi is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/oiram73) or [Ko-fi](https://ko-fi.com/galilevi). Thank you!
