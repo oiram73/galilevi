@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GalileVi — LilyPond editor</title>
+<meta name="description" content="GalileVi is a free LilyPond editor designed with particular attention to classical guitar.">
+<style>
+:root{color-scheme:dark;--bg:#331d1a;--card:#472a24;--text:#f8ead6;--muted:#dfc7aa;--accent:#e3a94f;--line:#75463a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:repeating-linear-gradient(to bottom,transparent 0 46px,#e3a94f14 46px 47px,transparent 47px 58px,#e3a94f10 58px 59px,transparent 59px 70px,#e3a94f0d 70px 71px,transparent 71px 82px,#e3a94f0a 82px 83px,transparent 83px 94px,#e3a94f08 94px 95px),radial-gradient(circle at top,#6b352b,var(--bg) 62%);color:var(--text)}
+main{max-width:980px;margin:auto;padding:56px 22px 72px}.hero{text-align:center;padding:34px 18px 20px}.hero img{width:132px;height:132px;border-radius:28px;box-shadow:0 18px 50px #8a6a2a33}.notes{font-size:2rem;letter-spacing:.45em;color:#e0aa45;margin:8px 0 0}.side{position:fixed;top:0;height:100vh;width:120px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:5.5rem;color:#e0aa452e;pointer-events:none;z-index:0}.side.left{left:0}.side.right{right:0}main{position:relative;z-index:1}@media(max-width:1250px){.side{display:none}}.code{font-family:ui-monospace,monospace;background:#2c2418;color:#f7e7bd;border-radius:16px;padding:18px;overflow:auto;text-align:left;line-height:1.55}
+h1{font-size:clamp(3rem,9vw,6rem);margin:18px 0 6px;letter-spacing:.02em}.tag{font-size:clamp(1.15rem,3vw,1.55rem);color:var(--muted);max-width:760px;margin:auto;line-height:1.45}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0}.button{color:#171106;background:var(--accent);padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:750}.button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:22px}.card h2{margin-top:0;color:var(--accent)}p,li{line-height:1.6;color:var(--muted)}a{color:var(--accent)}footer{text-align:center;color:var(--muted);margin-top:44px;line-height:1.7}
+</style>
+</head>
+<body><div class="side left">𝄞<span>🎸</span>♪<span>🎻</span>𝄢</div><div class="side right">♫<span>🪕</span>𝄞<span>🎹</span>♩</div><main>
+<section class="hero"><p style="font-size:2rem;margin:0 0 10px"><a href="index.html" title="Italiano">🇮🇹</a> <a href="en.html" title="English">🇬🇧</a> <a href="es.html" title="Español">🇪🇸</a> <a href="ru.html" title="Русский">🇷🇺</a> <a href="zh.html" title="中文">🇨🇳</a></p>
+<img src="../galilevi_icon.png" alt="GalileVi icon">
+<h1>GalileVi</h1>
+<p class="tag">自由的 LilyPond 编辑器，特别关注古典吉他。</p>
+<div class="actions">
+<a class="button" href="https://github.com/oiram73/galilevi/releases/latest">下载</a>
+<a class="button secondary" href="https://github.com/oiram73/galilevi">源代码</a>
+<a class="button secondary" href="https://ko-fi.com/galilevi">支持</a>
+</div>
+</section>
+<section class="grid">
+<article class="card"><h2>创作音乐</h2><p>编辑器提供语法高亮、自动补全、模板、多声部向导，以及快速处理 LilyPond 代码的工具。</p></article>
+<article class="card"><h2>交互式 PDF</h2><p>编译并查看 PDF，支持点击定位：从页面上的符号直接跳到源代码对应位置，多文件项目也可以。</p></article>
+<article class="card"><h2>吉他</h2><p>指法、弦号、横按、快速插入和手动位置微调，同时完全掌控代码。</p></article>
+<article class="card"><h2>聆听与分享</h2><p>同步 MIDI 播放、小节音序器，以及音频、视频和 MusicXML 导出。</p></article>
+<article class="card"><h2>软件包</h2><p>支持 Arch Linux、Debian/Ubuntu、Fedora、Windows 和 macOS。LilyPond 单独安装，可自由选择版本。</p></article>
+<article class="card"><h2>自由软件</h2><p>GalileVi 采用 GPL-3.0-or-later 许可证发布。欢迎反馈、想法和贡献。</p></article>
+<article class="card"><h2>从代码到乐谱</h2><p>GalileVi 使用 LilyPond 的 <strong>.ly</strong> 文件：把音乐写成文本，编译后立即看到排版结果。</p><pre class="code">\version "2.24.0"
+\relative c' {
+  e4 g b e
+}</pre></article>
+</section>
+<footer>
+<p>GalileVi 以文艺复兴时期鲁特琴演奏家、伽利略之父温琴佐·伽利莱命名。<br>
+感谢 Wilbert Berendsen 和 Frescobaldi 带来的灵感。</p>
+<p><a href="../MANUALE.md">意大利语手册</a> · <a href="../MANUAL.md">英语手册</a> · <a href="https://github.com/oiram73/galilevi/issues">报告问题</a></p>
+</footer>
+</main></body></html>
