@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GalileVi — LilyPond editor</title>
+<meta name="description" content="GalileVi is a free LilyPond editor designed with particular attention to classical guitar.">
+<style>
+:root{color-scheme:dark;--bg:#10131a;--card:#191e29;--text:#f2ead8;--muted:#b9b2a3;--accent:#d9a441;--line:#303849}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#252d3f,var(--bg) 55%);color:var(--text)}
+main{max-width:980px;margin:auto;padding:56px 22px 72px}.hero{text-align:center;padding:34px 18px 20px}.hero img{width:132px;height:132px;border-radius:28px;box-shadow:0 18px 50px #0008}
+h1{font-size:clamp(3rem,9vw,6rem);margin:18px 0 6px;letter-spacing:.02em}.tag{font-size:clamp(1.15rem,3vw,1.55rem);color:var(--muted);max-width:760px;margin:auto;line-height:1.45}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0}.button{color:#171106;background:var(--accent);padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:750}.button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:22px}.card h2{margin-top:0;color:var(--accent)}p,li{line-height:1.6;color:var(--muted)}a{color:var(--accent)}footer{text-align:center;color:var(--muted);margin-top:44px;line-height:1.7}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<img src="../galilevi_icon.png" alt="GalileVi icon">
+<h1>GalileVi</h1>
+<p class="tag">Editor LilyPond libero, progettato con particolare attenzione alla chitarra classica.<br>Free LilyPond editor designed with particular attention to classical guitar.</p>
+<div class="actions">
+<a class="button" href="https://github.com/oiram73/galilevi/releases/latest">Scarica / Download</a>
+<a class="button secondary" href="https://github.com/oiram73/galilevi">Codice sorgente / Source</a>
+<a class="button secondary" href="https://ko-fi.com/galilevi">Sostieni / Support</a>
+</div>
+</section>
+<section class="grid">
+<article class="card"><h2>Scrivere musica</h2><p>Editor con evidenziazione della sintassi, completamento, modelli, wizard multi-parte e strumenti pensati per lavorare rapidamente sul codice LilyPond.</p></article>
+<article class="card"><h2>PDF interattivo</h2><p>Compilazione e visualizzazione PDF con point-and-click: dal segno sulla pagina al punto corrispondente nel sorgente, anche in progetti con più file.</p></article>
+<article class="card"><h2>Chitarra</h2><p>Diteggiature, numeri di corda, barré, inserimento veloce e ritocchi manuali di posizione, senza perdere il controllo del codice.</p></article>
+<article class="card"><h2>Ascoltare e condividere</h2><p>Riproduzione MIDI sincronizzata, barra-sequencer ed esportazione audio, video e MusicXML.</p></article>
+<article class="card"><h2>Pacchetti</h2><p>Arch Linux, Debian/Ubuntu, Fedora, Windows e macOS. LilyPond resta installato separatamente, così puoi scegliere la versione che preferisci.</p></article>
+<article class="card"><h2>Software libero</h2><p>GalileVi è rilasciato con licenza GPL-3.0-or-later. Segnalazioni, idee e contributi sono benvenuti.</p></article>
+</section>
+<footer>
+<p>GalileVi prende il nome da Vincenzo Galilei, liutista rinascimentale e padre di Galileo.<br>
+Con gratitudine a Wilbert Berendsen e a Frescobaldi, fonte di ispirazione.</p>
+<p><a href="../MANUALE.md">Manuale italiano</a> · <a href="../MANUAL.md">English manual</a> · <a href="https://github.com/oiram73/galilevi/issues">Segnala un problema</a></p>
+</footer>
+</main></body></html>
