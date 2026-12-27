@@ -1,0 +1,1 @@
+"""Dialoghi personalizzati di GalileVi."""

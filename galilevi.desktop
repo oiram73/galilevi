@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=GalileVi
+Comment=Editor LilyPond avanzato con visualizzatore PDF e MIDI
+Exec=galilevi %F
+Icon=galilevi_icon
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Music;Editor;Multimedia;
+MimeType=text/x-lilypond;
+StartupWMClass=galilevi

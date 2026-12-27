@@ -1,0 +1,1 @@
+"""Widget personalizzati di GalileVi."""

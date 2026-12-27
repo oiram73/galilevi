@@ -1,0 +1,80 @@
+# Backup automatici (qualsiasi suffisso)
+*.bak
+*.bak_*
+*.bak2
+*.bak3
+*.before*
+*.broken_*
+*.broken
+*.mess_*
+*.mess
+*.old
+*.orig
+
+# Bytecode Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Cache e file temporanei
+*.tmp
+*.swp
+*~
+
+# Ambiente virtuale
+venv/
+env/
+
+# File di progetto utente (generati)
+*.pdf
+*.midi
+*.mid
+*.pageindex.json
+
+# Cartelle di lavoro/backup
+backup_refactor/
+backup_*/
+archivio/
+assets_source/
+test_files/
+
+# File spuri creati per errore da comandi shell
+/cd
+/grep
+/python3
+/ls
+/rm
+/mv
+/cp
+/chmod
+
+# File binari/asset vari
+*.odt
+*.jpg
+*.jpeg
+*.png
+*.svg
+
+# Documentazione di stato (ridondante con CONTEXT.md)
+STATO_PROGETTO.txt
+galileiv-*.tar.gz
+
+# Eccezione: splash.jpg va tracciato
+!splash.jpg
+lilyeditor/*.bak*
+tests/*.ly
+gui_*.ly
+gui_*.ly
+.tmp/
+build/
+dist/
+*.tar.zst
+*.tar.gz
+
+build_deb/
+*.deb
+colori_editor.json
+splash_vecchi/
+
+# Sessione
+ctx.txt
