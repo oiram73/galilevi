@@ -376,6 +376,7 @@ mergeRests = \with {
     \override StringNumber.padding = #2.0
     \override StrokeFinger.padding = #0.6
     \override Fingering.font-size = #-3
+    \override Fingering.font-series = #'normal
     \override StringNumber.font-size = #-4
     \override StrokeFinger.add-stem-support = ##t
     \override StrokeFinger.padding = #0.8

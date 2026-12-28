@@ -80,7 +80,7 @@ def _add_dita_and_gui(text):
   \\override StringNumber.add-stem-support = ##t
   \\override StrokeFinger.avoid-slur = #'outside
   \\override StrokeFinger.add-stem-support = ##t
-  \\override StrokeFinger.font-size = #0
+  \\override StrokeFinger.font-size = #-5
   \\override StringNumber.staff-padding = #'1.5
   \\override Staff.OttavaBracket.dash-period = #0.2
   \\override StringNumber.bound-details.down.padding = #2

@@ -372,7 +372,7 @@ class ScoreWizardDialog(QDialog):
             code += "  \\override StringNumber.add-stem-support = ##t\n"
             code += "  \\override StrokeFinger.avoid-slur = #'outside\n"
             code += "  \\override StrokeFinger.add-stem-support = ##t\n"
-            code += "  \\override StrokeFinger.font-size = #0\n"
+            code += "  \\override StrokeFinger.font-size = #-5\n"
             code += "  \\override StringNumber.staff-padding = #'1.5\n"
             code += "  \\override Staff.OttavaBracket.dash-period = #0.2\n"
             code += "  \\override StringNumber.bound-details.down.padding = #2\n"

@@ -1882,8 +1882,15 @@ class MainWindow(QMainWindow):
             self._tab_load_pending = filepath
             self._do_deferred_tab_load()
         else:
-            self.pdf_viewer.clear()
-            self.update_pdf_ui(None)
+            tmp = getattr(ed, '_unsaved_tmp_path', None)
+            tmp_pdf = tmp.rsplit('.', 1)[0] + '.pdf' if tmp else None
+            if tmp and tmp_pdf and os.path.exists(tmp_pdf):
+                self._tab_load_pending = tmp
+                self._do_deferred_tab_load()
+            else:
+                self.current_loaded_pdf = None
+                self.pdf_viewer.clear()
+                self.update_pdf_ui(None)
             self.update_documents_menu()
 
     def _do_deferred_tab_load(self):
@@ -1896,7 +1903,7 @@ class MainWindow(QMainWindow):
         import time as _t3; _t3a = _t3.time()
         # Verifica che il filepath corrisponda ancora al tab corrente
         ed = self.get_current_editor()
-        if not ed or getattr(ed, 'filepath', None) != filepath:
+        if not ed or (getattr(ed, 'filepath', None) != filepath and getattr(ed, '_unsaved_tmp_path', None) != filepath):
             print(f"[TAB] skip (tab cambiato)")
             return
         try:
@@ -1925,7 +1932,7 @@ dita = {
   \override StringNumber.add-stem-support = ##t
   \override StrokeFinger.avoid-slur = #'outside
   \override StrokeFinger.add-stem-support = ##t
-  \override StrokeFinger.font-size = #0
+  \override StrokeFinger.font-size = #-5
   \override StringNumber.staff-padding = #'1.5
   \override Staff.OttavaBracket.dash-period = #0.2
   \override StringNumber.bound-details.down.padding = #2
@@ -3066,7 +3073,7 @@ scoreAGuitarVoiceOne = \relative c' {
   \override StringNumber.add-stem-support = ##t
   \override StrokeFinger.avoid-slur = #'outside
   \override StrokeFinger.add-stem-support = ##t
-  \override StrokeFinger.font-size = #0
+  \override StrokeFinger.font-size = #-5
   \override StringNumber.staff-padding = #'1.5
   \override Staff.OttavaBracket.dash-period = #0.2
   \override StringNumber.bound-details.down.padding = #2
@@ -3612,7 +3619,7 @@ scoreAGuitarVoiceOne = \relative c' {
             "  \\override StringNumber.add-stem-support = ##t",
             "  \\override StrokeFinger.avoid-slur = #'outside",
             "  \\override StrokeFinger.add-stem-support = ##t",
-            "  \\override StrokeFinger.font-size = #0",
+            "  \\override StrokeFinger.font-size = #-5",
             "  \\override StringNumber.staff-padding = #'1.5",
             "  \\override Staff.OttavaBracket.dash-period = #0.2",
             "  \\override StringNumber.bound-details.down.padding = #2",
@@ -3815,6 +3822,10 @@ scoreAGuitarVoiceOne = \relative c' {
         undo_action.setShortcut(QKeySequence.StandardKey.Undo)
         undo_action.triggered.connect(lambda: self.smart_exec('undo'))
         edit_menu.addAction("Inserisci \\include \"gui.ly\" (dita)", self._insert_gui_include)
+        fingering_action = QAction("Personalizza diteggiatura...", self)
+        fingering_action.setShortcut(QKeySequence("Ctrl+Alt+D"))
+        fingering_action.triggered.connect(self.show_fingering_settings_dialog)
+        edit_menu.addAction(fingering_action)
         edit_menu.addSeparator()
         edit_menu.addAction(undo_action)
         
@@ -4117,6 +4128,14 @@ scoreAGuitarVoiceOne = \relative c' {
         about_action = QAction("ℹ️ &Informazioni su GalileVi", self)
         about_action.triggered.connect(self.show_about_dialog)
         help_menu.addAction(about_action)
+
+        support_menu = help_menu.addMenu("☕ &Sostieni GalileVi")
+        kofi_action = QAction("Offerta su Ko-fi", self)
+        kofi_action.triggered.connect(lambda: self._open_external_url("https://ko-fi.com/galilevi"))
+        support_menu.addAction(kofi_action)
+        sponsors_action = QAction("GitHub Sponsors", self)
+        sponsors_action.triggered.connect(lambda: self._open_external_url("https://github.com/sponsors/oiram73"))
+        support_menu.addAction(sponsors_action)
 
         # --- TEST CRASH LOG (rimuovere in produzione) ---
         help_menu.addSeparator()
@@ -4503,7 +4522,7 @@ scoreAGuitarVoiceOne = \relative c' {
         self.zoom_combo = QComboBox()
         self.zoom_combo.addItems(["Pagina", "Larghezza", "Altezza", "50%", "75%", "100%", "125%", "150%", "200%", "300%"])
         self.zoom_combo.setCurrentText("100%")
-        self.zoom_combo.setMinimumWidth(90)
+        self.zoom_combo.setMinimumWidth(118)
         self.zoom_combo.setEnabled(False)
         self.zoom_combo.setEditable(True)
         self.zoom_combo.lineEdit().setReadOnly(True) 
@@ -7726,6 +7745,134 @@ scoreAGuitarVoiceOne = \relative c' {
         dlg = ManualeDialog(self)
         dlg.exec()
 
+    def show_fingering_settings_dialog(self):
+        from PyQt6.QtWidgets import QDialog, QFormLayout, QDoubleSpinBox, QCheckBox, QComboBox, QHBoxLayout, QPushButton, QMessageBox
+        import re
+        vals = {
+            "left_size": self.settings.value("fingering_left_size", -3.0, type=float),
+            "right_size": self.settings.value("fingering_right_size", -5.0, type=float),
+            "string_size": self.settings.value("fingering_string_size", -4.0, type=float),
+            "left_bold": self.settings.value("fingering_left_bold", False, type=bool),
+            "right_bold": self.settings.value("fingering_right_bold", False, type=bool),
+            "padding": self.settings.value("fingering_padding", 0.6, type=float),
+            "x_offset": self.settings.value("fingering_x_offset", 0.0, type=float),
+            "font": self.settings.value("fingering_font", "Predefinito", type=str),
+        }
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Personalizza diteggiatura")
+        form = QFormLayout(dialog)
+        spins = {}
+        for key, label, lo, hi, step in [
+            ("left_size", "Dimensione dita mano sinistra", -8, 2, 0.5),
+            ("right_size", "Dimensione dita mano destra", -8, 2, 0.5),
+            ("string_size", "Dimensione numeri di corda", -8, 2, 0.5),
+            ("padding", "Distanza dalla nota (padding)", 0, 3, 0.1),
+            ("x_offset", "Spostamento orizzontale dita SX", -3, 3, 0.1),
+        ]:
+            spin = QDoubleSpinBox()
+            spin.setRange(lo, hi)
+            spin.setSingleStep(step)
+            spin.setDecimals(1)
+            spin.setValue(vals[key])
+            spins[key] = spin
+            form.addRow(label, spin)
+        left_bold = QCheckBox("Dita mano sinistra in neretto")
+        left_bold.setChecked(vals["left_bold"])
+        form.addRow(left_bold)
+        right_bold = QCheckBox("Dita mano destra in neretto")
+        right_bold.setChecked(vals["right_bold"])
+        form.addRow(right_bold)
+        font_combo = QComboBox()
+        font_combo.addItems(["Predefinito", "Serif", "Sans", "Monospace"])
+        font_combo.setCurrentText(vals["font"])
+        form.addRow("Font", font_combo)
+        buttons = QHBoxLayout()
+        save_btn = QPushButton("Salva come predefinite")
+        apply_btn = QPushButton("Applica al documento")
+        cancel_btn = QPushButton("Annulla")
+        buttons.addWidget(save_btn)
+        buttons.addWidget(apply_btn)
+        buttons.addWidget(cancel_btn)
+        form.addRow(buttons)
+        def collect():
+            return {
+                "left_size": spins["left_size"].value(),
+                "right_size": spins["right_size"].value(),
+                "string_size": spins["string_size"].value(),
+                "left_bold": left_bold.isChecked(),
+                "right_bold": right_bold.isChecked(),
+                "padding": spins["padding"].value(),
+                "x_offset": spins["x_offset"].value(),
+                "font": font_combo.currentText(),
+            }
+        def save_defaults():
+            data = collect()
+            for key, value in data.items():
+                self.settings.setValue("fingering_" + key, value)
+            self.status_bar.showMessage("Impostazioni diteggiatura salvate come predefinite", 4000)
+            dialog.accept()
+        def apply_document():
+            data = collect()
+            for key, value in data.items():
+                self.settings.setValue("fingering_" + key, value)
+            ed = self.get_current_editor()
+            if not ed:
+                QMessageBox.warning(dialog, "Nessun documento", "Apri o crea prima un documento.")
+                return
+            font_line = ""
+            if data["font"] != "Predefinito":
+                font_line = "      \\override Fingering.font-name = #\"" + data["font"].lower() + "\"\n"
+                font_line += "      \\override StrokeFinger.font-name = #\"" + data["font"].lower() + "\"\n"
+            block = (
+                "% GalileVi diteggiatura inizio\n"
+                "\\layout {\n  \\context {\n    \\Staff\n"
+                f"      \\override Fingering.font-size = #{data['left_size']:.1f}\n"
+                f"      \\override Fingering.font-series = #'" + ("bold" if data["left_bold"] else "normal") + "\n"
+                f"      \\override StrokeFinger.font-size = #{data['right_size']:.1f}\n"
+                f"      \\override StrokeFinger.font-series = #'" + ("bold" if data["right_bold"] else "normal") + "\n"
+                f"      \\override StringNumber.font-size = #{data['string_size']:.1f}\n"
+                f"      \\override Fingering.padding = #{data['padding']:.1f}\n"
+                f"      \\override StrokeFinger.padding = #{data['padding']:.1f}\n"
+                f"      \\override Fingering.X-offset = #{data['x_offset']:.1f}\n"
+                + font_line +
+                "  }\n}\n"
+                "% GalileVi diteggiatura fine\n"
+            )
+            text = ed.toPlainText()
+            pattern = r"% GalileVi diteggiatura inizio.*?% GalileVi diteggiatura fine\n?"
+            if re.search(pattern, text, flags=re.S):
+                new_text = re.sub(pattern, lambda m: block, text, count=1, flags=re.S)
+            else:
+                lines = text.splitlines(True)
+                insert_at = 0
+                for i, line in enumerate(lines):
+                    if "\\include" in line and "gui.ly" in line:
+                        insert_at = i + 1
+                        break
+                    if line.startswith("\\version") or line.startswith("\\language"):
+                        insert_at = i + 1
+                lines.insert(insert_at, "\n" + block)
+                new_text = "".join(lines)
+            cursor = ed.textCursor()
+            pos = cursor.position()
+            cursor.beginEditBlock()
+            cursor.select(cursor.SelectionType.Document)
+            cursor.insertText(new_text)
+            cursor.endEditBlock()
+            cursor.setPosition(min(pos, len(new_text)))
+            ed.setTextCursor(cursor)
+            self.status_bar.showMessage("Diteggiatura applicata al documento: ricompila per vedere l'effetto", 5000)
+            dialog.accept()
+        save_btn.clicked.connect(save_defaults)
+        apply_btn.clicked.connect(apply_document)
+        cancel_btn.clicked.connect(dialog.reject)
+        dialog.exec()
+
+    def _open_external_url(self, url):
+        from PyQt6.QtGui import QDesktopServices
+        from PyQt6.QtCore import QUrl
+        QDesktopServices.openUrl(QUrl(url))
+
     def show_about_dialog(self):
         import os
         from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QTabWidget, QWidget
@@ -7812,6 +7959,11 @@ scoreAGuitarVoiceOne = \relative c' {
         credits_label = QLabel("Ringraziamenti per il supporto allo sviluppo:\nDeepSeek, Gemini e Muse")
         credits_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         info_layout.addWidget(credits_label)
+        info_layout.addSpacing(12)
+        support_label = QLabel('<a href="https://ko-fi.com/galilevi" style="color: #4da6ff;">☕ Sostieni GalileVi su Ko-fi</a> · <a href="https://github.com/sponsors/oiram73" style="color: #4da6ff;">GitHub Sponsors</a>')
+        support_label.setOpenExternalLinks(True)
+        support_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        info_layout.addWidget(support_label)
 
         tabs.addTab(tab_info, "Informazioni")
 
