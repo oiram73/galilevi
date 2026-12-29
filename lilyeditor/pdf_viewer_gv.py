@@ -497,7 +497,7 @@ class PDFViewer(QWidget):
             QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self._view.setOptimizationFlag(
             QGraphicsView.OptimizationFlag.DontAdjustForAntialiasing, True)
-        self._view.setBackgroundBrush(Qt.GlobalColor.darkGray)
+        self._view.setBackgroundBrush(Qt.GlobalColor.lightGray)
         self._view.setAlignment(Qt.AlignmentFlag.AlignHCenter
                                 | Qt.AlignmentFlag.AlignTop)
         self._view.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -676,7 +676,7 @@ class PDFViewer(QWidget):
         if not hasattr(self, '_scroll_debounce_timer'):
             self._scroll_debounce_timer = QTimer(self)
             self._scroll_debounce_timer.setSingleShot(True)
-            self._scroll_debounce_timer.setInterval(150)
+            self._scroll_debounce_timer.setInterval(30)
             self._scroll_debounce_timer.timeout.connect(
                 self._process_links_batch)
         self._scroll_debounce_timer.start()
@@ -736,10 +736,10 @@ class PDFViewer(QWidget):
                     break
                 y_acc += h + PAGE_SPACING
             # Isteresi: 2 soglie per evitare ping-pong sullo scroll
-            load_lo = max(0, vis_first - 4)
-            load_hi = min(n - 1, vis_last + 4)
-            rel_lo  = max(0, vis_first - 3)
-            rel_hi  = min(n - 1, vis_last + 3)
+            load_lo = max(0, vis_first - 12)
+            load_hi = min(n - 1, vis_last + 12)
+            rel_lo  = max(0, vis_first - 20)
+            rel_hi  = min(n - 1, vis_last + 20)
             from PyQt6.QtGui import QPixmap
             released = 0
             restored = 0
@@ -1154,6 +1154,7 @@ class PDFViewer(QWidget):
                 item.setData(1, (w, h))
                 item.setPos(0, y)
                 self._scene.addItem(item)
+                self._add_page_border(item, w, h)
                 self._page_items.append(item)
                 y += h + PAGE_SPACING
             self._current_render_y = y
@@ -1166,6 +1167,13 @@ class PDFViewer(QWidget):
                 _QT_FILL.singleShot(100, self._fill_remaining_items)
         except Exception as e:
             print(f"[GV-LOAD] Errore page_sizes_ready: {e}")
+
+    def _add_page_border(self, item, w, h):
+        from PyQt6.QtWidgets import QGraphicsRectItem
+        from PyQt6.QtGui import QPen, QBrush, QColor
+        rect = QGraphicsRectItem(0, 0, w, h, item)
+        rect.setPen(QPen(QColor(160, 160, 160), 2))
+        rect.setZValue(-1)
 
     def _fill_remaining_items(self):
         """Crea item placeholder per tutte le pagine mancanti (sfondo bianco)."""
@@ -1185,6 +1193,7 @@ class PDFViewer(QWidget):
             item.setData(1, (w, h))
             item.setPos(0, y)
             self._scene.addItem(item)
+            self._add_page_border(item, w, h)
             self._page_items.append(item)
         self._scene.setSceneRect(self._compute_scene_rect())
         print(f"[GV-LOAD] Fill remaining: {n_total - n_current} item creati (tot {n_total})")
@@ -1205,6 +1214,7 @@ class PDFViewer(QWidget):
                 y = sum(s2[1] + PAGE_SPACING for s2 in self._current_render_sizes[:len(self._page_items)])
                 item.setPos(0, y)
                 self._scene.addItem(item)
+                self._add_page_border(item, w, h)
                 self._page_items.append(item)
             while len(self._current_render_images) <= idx:
                 self._current_render_images.append(None)
@@ -1373,6 +1383,7 @@ class PDFViewer(QWidget):
             item.setData(1, (w, h))
             item.setPos(0, y)
             self._scene.addItem(item)
+            self._add_page_border(item, w, h)
             self._page_items.append(item)
             y += h + PAGE_SPACING
         self._scene.setSceneRect(self._compute_scene_rect())
@@ -1840,7 +1851,7 @@ class PDFViewer(QWidget):
     def apply_theme(self, ui):
         """Tema: sfondo scuro chiaro."""
         try:
-            self._view.setBackgroundBrush(Qt.GlobalColor.darkGray)
+            self._view.setBackgroundBrush(Qt.GlobalColor.lightGray)
         except Exception:
             pass
 

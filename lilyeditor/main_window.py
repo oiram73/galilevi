@@ -22,7 +22,7 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtPrintSupport import QPrinter, QPrintDialog
 from PyQt6.QtCore import Qt, QSize, QSettings, pyqtSignal, QTimer, QUrl
-import os
+import os, pathlib
 import getpass
 import tempfile
 from pathlib import Path
@@ -900,15 +900,13 @@ class MainWindow(QMainWindow):
 
     def _make_text_zoom_bar(self, title, percent, callback):
         bar = QWidget()
-        bar.setStyleSheet(
-            "background-color: rgb(50, 50, 50); "
-            "border-top: 1px solid rgb(30, 30, 30);")
+        bar.setStyleSheet("background-color: palette(window); border-top: 1px solid palette(mid);")
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(8, 1, 8, 1)
         layout.setSpacing(4)
         bar.setFixedHeight(22)
         title_label = QLabel(title)
-        title_label.setStyleSheet("color: rgb(220, 220, 220); font-size: 9pt;")
+        title_label.setStyleSheet("color: palette(window-text); font-size: 9pt;")
         minus_button = QPushButton("−")
         minus_button.setFixedSize(22, 18)
         slider = QSlider(Qt.Orientation.Horizontal)
@@ -925,7 +923,7 @@ class MainWindow(QMainWindow):
         plus_button = QPushButton("+")
         plus_button.setFixedSize(22, 18)
         value_label = QLabel(str(percent) + "%")
-        value_label.setStyleSheet("color: rgb(220, 220, 220); font-size: 9pt;")
+        value_label.setStyleSheet("color: palette(window-text); font-size: 9pt;")
         value_label.setMinimumWidth(38)
         minus_button.clicked.connect(
             lambda checked=False, s=slider: s.setValue(s.value() - 5))
@@ -2695,6 +2693,17 @@ scoreAGuitarVoiceOne = \relative c' {
                 return
             filepath = tmp
 
+        try:
+            local_gui = os.path.join(os.path.dirname(os.path.abspath(filepath)), "gui.ly")
+            ref_gui = os.path.join(self.settings.value("lilypond_include_path", "", type=str) or str(pathlib.Path.home() / "GalileVi"), "gui.ly")
+            if os.path.isfile(local_gui) and os.path.isfile(ref_gui) and os.path.abspath(local_gui) != os.path.abspath(ref_gui):
+                if pathlib.Path(local_gui).read_bytes() != pathlib.Path(ref_gui).read_bytes():
+                    if getattr(self, "_warned_local_gui", None) != local_gui:
+                        self._warned_local_gui = local_gui
+                        QMessageBox.warning(self, "gui.ly locale", "Accanto al file c'e' un gui.ly locale diverso da quello GalileVi. LilyPond usera' quello locale, con possibili differenze di diteggiatura. Soluzione: rinomina il gui.ly locale oppure aggiornalo con quello GalileVi.")
+        except Exception:
+            pass
+
         if getattr(self, '_auto_compile_active', False) or getattr(self, '_auto_compile_queue', None):
             self.log_text.appendPlainText(
                 "Auto-compilazione interrotta: compilazione manuale richiesta.")
@@ -3292,8 +3301,18 @@ scoreAGuitarVoiceOne = \relative c' {
     def _apply_widget_styles(self, ui):
         """Riapplica gli stili specifici dei widget che non stanno bene
         nel foglio di stile globale."""
-        from PyQt6.QtWidgets import QToolButton, QScrollArea
+        from PyQt6.QtWidgets import QToolButton, QScrollArea, QLabel
         from .theme import build_tabs_stylesheet, build_quickdock_button_stylesheet
+
+        for bar_name in ('editor_zoom_bar', 'terminal_zoom_bar'):
+            bar = getattr(self, bar_name, None)
+            if bar is not None:
+                bar.setStyleSheet(
+                    f"background-color: {ui['window_bg']}; "
+                    f"color: {ui['window_fg']}; "
+                    f"border-top: 1px solid {ui['menu_border']};")
+                for lab in bar.findChildren(QLabel):
+                    lab.setStyleSheet(f"color: {ui['window_fg']}; font-size: 9pt;")
 
         # Tab
         if hasattr(self, 'tabs') and self.tabs is not None:
@@ -4242,15 +4261,15 @@ scoreAGuitarVoiceOne = \relative c' {
         export_video_action.setToolTip("Esporta Video")
         export_video_action.triggered.connect(self.export_video)
         
-        export_musicxml_action = self._make_icon_action("application-xml", "📤")
+        export_musicxml_action = self._make_icon_action("document-export", "📤")
         export_musicxml_action.setToolTip("Esporta MusicXML")
         export_musicxml_action.triggered.connect(self.export_musicxml)
         
-        import_musicxml_action = self._make_icon_action("application-xml", "📥")
+        import_musicxml_action = self._make_icon_action("document-import", "📥")
         import_musicxml_action.setToolTip("Importa MusicXML")
         import_musicxml_action.triggered.connect(self.import_musicxml)
 
-        import_midi_action = self._make_icon_action("audio-x-generic", "🎹")
+        import_midi_action = self._make_icon_action("input-keyboard", "🎹")
         import_midi_action.setToolTip("Importa MIDI")
         import_midi_action.triggered.connect(self.import_midi)
         
@@ -4287,7 +4306,7 @@ scoreAGuitarVoiceOne = \relative c' {
         duplicate_action.triggered.connect(self._duplicate_in_editor)
         toolbar.addAction(duplicate_action)
         
-        transpose_action = self._make_icon_action("audio-x-generic", "🎼")
+        transpose_action = self._make_icon_action("transform-move", "🎼")
         transpose_action.setToolTip("Trasponi... (Ctrl+Shift+Y)")
         transpose_action.triggered.connect(self.transpose_dialog)
         toolbar.addAction(transpose_action)
@@ -7754,6 +7773,8 @@ scoreAGuitarVoiceOne = \relative c' {
             "string_size": self.settings.value("fingering_string_size", -4.0, type=float),
             "left_bold": self.settings.value("fingering_left_bold", False, type=bool),
             "right_bold": self.settings.value("fingering_right_bold", False, type=bool),
+            "left_italic": self.settings.value("fingering_left_italic", False, type=bool),
+            "right_italic": self.settings.value("fingering_right_italic", True, type=bool),
             "padding": self.settings.value("fingering_padding", 0.6, type=float),
             "x_offset": self.settings.value("fingering_x_offset", 0.0, type=float),
             "font": self.settings.value("fingering_font", "Predefinito", type=str),
@@ -7782,6 +7803,12 @@ scoreAGuitarVoiceOne = \relative c' {
         right_bold = QCheckBox("Dita mano destra in neretto")
         right_bold.setChecked(vals["right_bold"])
         form.addRow(right_bold)
+        left_italic = QCheckBox("Dita mano sinistra in corsivo")
+        left_italic.setChecked(vals["left_italic"])
+        form.addRow(left_italic)
+        right_italic = QCheckBox("Dita mano destra in corsivo")
+        right_italic.setChecked(vals["right_italic"])
+        form.addRow(right_italic)
         font_combo = QComboBox()
         font_combo.addItems(["Predefinito", "Serif", "Sans", "Monospace"])
         font_combo.setCurrentText(vals["font"])
@@ -7801,6 +7828,8 @@ scoreAGuitarVoiceOne = \relative c' {
                 "string_size": spins["string_size"].value(),
                 "left_bold": left_bold.isChecked(),
                 "right_bold": right_bold.isChecked(),
+                "left_italic": left_italic.isChecked(),
+                "right_italic": right_italic.isChecked(),
                 "padding": spins["padding"].value(),
                 "x_offset": spins["x_offset"].value(),
                 "font": font_combo.currentText(),
@@ -7825,23 +7854,35 @@ scoreAGuitarVoiceOne = \relative c' {
                 font_line += "      \\override StrokeFinger.font-name = #\"" + data["font"].lower() + "\"\n"
             block = (
                 "% GalileVi diteggiatura inizio\n"
-                "\\layout {\n  \\context {\n    \\Staff\n"
+                "  \\context {\n    \\Staff\n"
                 f"      \\override Fingering.font-size = #{data['left_size']:.1f}\n"
                 f"      \\override Fingering.font-series = #'" + ("bold" if data["left_bold"] else "normal") + "\n"
+                f"      \\override Fingering.font-shape = #'" + ("italic" if data["left_italic"] else "upright") + "\n"
                 f"      \\override StrokeFinger.font-size = #{data['right_size']:.1f}\n"
                 f"      \\override StrokeFinger.font-series = #'" + ("bold" if data["right_bold"] else "normal") + "\n"
+                f"      \\override StrokeFinger.font-shape = #'" + ("italic" if data["right_italic"] else "upright") + "\n"
                 f"      \\override StringNumber.font-size = #{data['string_size']:.1f}\n"
                 f"      \\override Fingering.padding = #{data['padding']:.1f}\n"
                 f"      \\override StrokeFinger.padding = #{data['padding']:.1f}\n"
                 f"      \\override Fingering.X-offset = #{data['x_offset']:.1f}\n"
                 + font_line +
-                "  }\n}\n"
+                "  }\n"
                 "% GalileVi diteggiatura fine\n"
             )
             text = ed.toPlainText()
             pattern = r"% GalileVi diteggiatura inizio.*?% GalileVi diteggiatura fine\n?"
-            if re.search(pattern, text, flags=re.S):
-                new_text = re.sub(pattern, lambda m: block, text, count=1, flags=re.S)
+            text = re.sub(pattern, "", text, flags=re.S)
+            text = re.sub(r"(?m)^(%\s*\\layout\s*\{\n)\s*\}\n", r"\1", text)
+            conflict = re.compile(r"^(\s*)(\\override\s+(?:Fingering|StrokeFinger|StringNumber)\.(?:font-size|font-series|font-name|padding|staff-padding|X-offset|extra-offset|bound-details\.down\.padding)\b.*)$", re.M)
+            text, disabled = conflict.subn(lambda m: m.group(1) + "% GalileVi disattivato: " + m.group(2), text)
+            layout_lines = [ln for ln in text.splitlines(True) if ln.lstrip().startswith("\\layout")]
+            if layout_lines:
+                out = []
+                for ln in text.splitlines(True):
+                    out.append(ln)
+                    if ln.lstrip().startswith("\\layout") and "{" in ln:
+                        out.append(block)
+                new_text = "".join(out)
             else:
                 lines = text.splitlines(True)
                 insert_at = 0
@@ -7851,7 +7892,7 @@ scoreAGuitarVoiceOne = \relative c' {
                         break
                     if line.startswith("\\version") or line.startswith("\\language"):
                         insert_at = i + 1
-                lines.insert(insert_at, "\n" + block)
+                lines.insert(insert_at, "\n\\layout {\n" + block + "}\n")
                 new_text = "".join(lines)
             cursor = ed.textCursor()
             pos = cursor.position()

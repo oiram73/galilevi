@@ -128,14 +128,14 @@ sfor = { \set strokeFingerOrientations = #'(right) }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                           DITEGGIATURA MANO DESTRA                     %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-da = \rightHandFinger \markup { \fontsize #5 \normal-text \override #'(baseline-skip . 0.6) \center-column { "^" \italic "a" } }
-dm = \rightHandFinger \markup { \fontsize #5 \normal-text \override #'(baseline-skip . 0.6) \center-column { "^" \italic "m" } }
-di = \rightHandFinger \markup { \fontsize #5 \normal-text \override #'(baseline-skip . 0.6) \center-column { "^" \italic "i" } }
-dp = \rightHandFinger \markup { \fontsize #5 \normal-text \override #'(baseline-skip . 0.6) \center-column { "^" \italic "p" } }
-dan = \rightHandFinger \markup { \fontsize #5 \normal-text \italic "a" }
-dmn = \rightHandFinger \markup { \fontsize #5 \normal-text \italic "m" }
-din = \rightHandFinger \markup { \fontsize #5 \normal-text \italic "i" }
-dpn = \rightHandFinger \markup { \fontsize #5 \normal-text \italic "p" }
+da = \rightHandFinger \markup { \override #'(baseline-skip . 0.6) \center-column { "^" \italic "a" } }
+dm = \rightHandFinger \markup { \override #'(baseline-skip . 0.6) \center-column { "^" \italic "m" } }
+di = \rightHandFinger \markup { \override #'(baseline-skip . 0.6) \center-column { "^" \italic "i" } }
+dp = \rightHandFinger \markup { \override #'(baseline-skip . 0.6) \center-column { "^" \italic "p" } }
+dan = \rightHandFinger \markup { \italic "a" }
+dmn = \rightHandFinger \markup { \italic "m" }
+din = \rightHandFinger \markup { \italic "i" }
+dpn = \rightHandFinger \markup { \italic "p" }
 
 #(set-global-staff-size 18)
 
