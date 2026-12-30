@@ -897,6 +897,8 @@ class MainWindow(QMainWindow):
         self.status_bar.showMessage("Pronto")
         
         self.apply_app_theme()
+        from .i18n import translate_widget
+        translate_widget(self)
 
     def _make_text_zoom_bar(self, title, percent, callback):
         bar = QWidget()
@@ -4112,11 +4114,11 @@ scoreAGuitarVoiceOne = \relative c' {
 
         # --- NUOVO MENU DOCUMENTI ---
         self.documents_menu = menubar.addMenu("&Documenti")
-        self.documents_menu.aboutToShow.connect(self.update_documents_menu)
+        self.documents_menu.aboutToShow.connect(lambda: (self.update_documents_menu(), __import__('lilyeditor.i18n', fromlist=['translate_widget']).translate_widget(self)))
         
         # --- NUOVO MENU SESSIONI ---
         self.sessions_menu = menubar.addMenu("&Sessioni")
-        self.sessions_menu.aboutToShow.connect(self.update_sessions_menu)
+        self.sessions_menu.aboutToShow.connect(lambda: (self.update_sessions_menu(), __import__('lilyeditor.i18n', fromlist=['translate_widget']).translate_widget(self)))
         # ---------------------------
 
         # --- NUOVO MENU AIUTO ---
@@ -7750,6 +7752,8 @@ scoreAGuitarVoiceOne = \relative c' {
         pulsanti.rejected.connect(dialogo.reject)
         layout.addWidget(pulsanti)
         cerca.setFocus()
+        from .i18n import translate_widget
+        translate_widget(dialogo)
         dialogo.exec()
 
     def show_manuale_dialog(self):
@@ -7761,7 +7765,9 @@ scoreAGuitarVoiceOne = \relative c' {
             QMessageBox.warning(self, "Manuale",
                                 f"Modulo manuale non disponibile: {e}")
             return
-        dlg = ManualeDialog(self)
+        from .i18n import ui_language, translate_widget
+        dlg = ManualeDialog(self, lingua='en' if ui_language() != 'it' else 'it')
+        translate_widget(dlg)
         dlg.exec()
 
     def show_fingering_settings_dialog(self):
@@ -9034,6 +9040,19 @@ scoreAGuitarVoiceOne = \relative c' {
         h_font.addWidget(font_combo, 1)
         lay_gen.addLayout(h_font)
 
+        h_lang = QHBoxLayout()
+        h_lang.addWidget(QLabel("Lingua interfaccia / Interface language:"))
+        combo_lang = QComboBox()
+        combo_lang.addItem("Automatica / Automatic", "")
+        combo_lang.addItem("Italiano", "it")
+        combo_lang.addItem("English", "en")
+        saved_lang = self.settings.value("ui_language", "", type=str)
+        idx_lang = combo_lang.findData(saved_lang)
+        combo_lang.setCurrentIndex(max(0, idx_lang))
+        h_lang.addWidget(combo_lang)
+        h_lang.addStretch()
+        lay_gen.addLayout(h_lang)
+
         lay_gen.addSpacing(15)
         h_auto = QHBoxLayout()
         chk_autosave = QCheckBox("Autosave")
@@ -9422,7 +9441,10 @@ scoreAGuitarVoiceOne = \relative c' {
         btn_layout.addWidget(btn_save)
         main_layout.addLayout(btn_layout)
 
+        from .i18n import translate_widget
+        translate_widget(dialog)
         if dialog.exec():
+            self.settings.setValue("ui_language", combo_lang.currentData())
             self.settings.setValue("gui_font_size", spin_gui.value())
             self.settings.setValue("editor_font_size", spin_editor.value())
             self.settings.setValue("editor_font_family", font_combo.currentFont().family())
