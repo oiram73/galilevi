@@ -78,3 +78,5 @@ splash_vecchi/
 
 # Sessione
 ctx.txt
+
+!docs/screenshots/*.png

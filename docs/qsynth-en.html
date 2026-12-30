@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QSynth and FluidSynth — GalileVi</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#331d1a;color:#f8ead6}main{max-width:1100px;margin:auto;padding:24px}a{color:#e3a94f}h1,h2{color:#e3a94f}p,li,figcaption{line-height:1.6;color:#dfc7aa}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.shots figure{margin:0}.shots img{width:100%;border-radius:16px;border:1px solid #75463a}.shots img{cursor:zoom-in}.zoombox{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}.zoombox.open{display:flex}.zoombox img{max-width:96vw;max-height:96vh;border-radius:12px}</style></head><body><main><p><a href="en.html">← GalileVi</a></p><h1>Hearing MIDI with QSynth and FluidSynth</h1>
+<p>Install QSynth and a General MIDI soundfont, start QSynth before GalileVi and leave it running: it creates the FLUID MIDI port GalileVi looks for automatically.</p>
+<ol><li><strong>MIDI</strong>: Enable MIDI Input, driver alsa_seq, 16 channels, Bank Select gm, Client Name qsynth, Auto Connect MIDI Inputs.</li>
+<li><strong>Audio</strong>: driver pulseaudio, 16bits, 44100 Hz, Buffer Size 512, Buffer Count 3, 2 canali.</li>
+<li><strong>Soundfonts</strong>: add FluidR3_GM.sf2 with Open.</li>
+<li><strong>Settings</strong>: leave the default values.</li></ol>
+<p>If you hear nothing, check QSynth was started before GalileVi, a soundfont is loaded and volume is not zero. A lightweight soundfont such as TimGM6mb works, but FluidR3 sounds more professional.</p>
+<div class="shots">
+<figure><img src="screenshots/qsynth-midi.png"><figcaption>QSynth: MIDI.</figcaption></figure>
+<figure><img src="screenshots/qsynth-audio.png"><figcaption>QSynth: Audio.</figcaption></figure>
+<figure><img src="screenshots/qsynth-soundfonts.png"><figcaption>QSynth: Soundfonts.</figcaption></figure>
+<figure><img src="screenshots/qsynth-settings.png"><figcaption>QSynth: Settings.</figcaption></figure></div></main><div class="zoombox" id="zoombox"><img alt=""></div><script>const z=document.getElementById('zoombox');const zi=z.querySelector('img');document.querySelectorAll('.shots img').forEach(im=>im.addEventListener('click',()=>{zi.src=im.src;z.classList.add('open')}));z.addEventListener('click',()=>z.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('open')});</script></body></html>

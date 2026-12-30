@@ -7879,9 +7879,13 @@ scoreAGuitarVoiceOne = \relative c' {
             if layout_lines:
                 out = []
                 for ln in text.splitlines(True):
-                    out.append(ln)
-                    if ln.lstrip().startswith("\\layout") and "{" in ln:
-                        out.append(block)
+                    if ln.lstrip().startswith("\\layout") and "{" in ln and "}" in ln.split("{", 1)[1]:
+                        head, tail = ln.rsplit("}", 1)
+                        out.append(head.rstrip() + "\n" + block + "}" + tail)
+                    else:
+                        out.append(ln)
+                        if ln.lstrip().startswith("\\layout") and "{" in ln:
+                            out.append(block)
                 new_text = "".join(out)
             else:
                 lines = text.splitlines(True)

@@ -460,7 +460,7 @@ class PDFViewer(QWidget):
         self._scene = QGraphicsScene(self)
         try:
             from PyQt6.QtGui import QBrush as _QB, QColor as _QC
-            self._scene.setBackgroundBrush(_QB(_QC(255, 255, 255)))
+            self._scene.setBackgroundBrush(_QB(_QC(64, 64, 64)))
         except Exception:
             pass
         self._view = _GV(self._scene)
@@ -497,7 +497,7 @@ class PDFViewer(QWidget):
             QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self._view.setOptimizationFlag(
             QGraphicsView.OptimizationFlag.DontAdjustForAntialiasing, True)
-        self._view.setBackgroundBrush(Qt.GlobalColor.lightGray)
+        self._view.setBackgroundBrush(QBrush(QColor(64, 64, 64)))
         self._view.setAlignment(Qt.AlignmentFlag.AlignHCenter
                                 | Qt.AlignmentFlag.AlignTop)
         self._view.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -1851,7 +1851,7 @@ class PDFViewer(QWidget):
     def apply_theme(self, ui):
         """Tema: sfondo scuro chiaro."""
         try:
-            self._view.setBackgroundBrush(Qt.GlobalColor.lightGray)
+            self._view.setBackgroundBrush(QBrush(QColor(64, 64, 64)))
         except Exception:
             pass
 
