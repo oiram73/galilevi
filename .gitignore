@@ -80,3 +80,5 @@ splash_vecchi/
 ctx.txt
 
 !docs/screenshots/*.png
+
+!docs/galilevi_icon.png
