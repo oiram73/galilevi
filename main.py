@@ -323,7 +323,13 @@ def main():
     loop.exec()
     # ------------------------------------
     
-    window = MainWindow()
+    if os.environ.get("GALILEVI_MINIMAL") == "1":
+        from PyQt6.QtWidgets import QMainWindow, QLabel
+        window = QMainWindow()
+        window.setCentralWidget(QLabel("GalileVi minimal OK"))
+        window.resize(500, 300)
+    else:
+        window = MainWindow()
     window.show()
 
     _ipc_server = _start_ipc_server(window)
