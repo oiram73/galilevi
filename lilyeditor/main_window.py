@@ -3022,6 +3022,20 @@ scoreAGuitarVoiceOne = \relative c' {
         app = QApplication.instance()
         if app:
             app.setFont(QFont(editor_font, gui_size))
+            try:
+                from PyQt6.QtGui import QPalette, QColor
+                pal = QPalette()
+                pal.setColor(QPalette.ColorRole.Window, QColor(ui["window_bg"]))
+                pal.setColor(QPalette.ColorRole.WindowText, QColor(ui["window_fg"]))
+                pal.setColor(QPalette.ColorRole.Base, QColor(ui["window_bg"]))
+                pal.setColor(QPalette.ColorRole.Text, QColor(ui["window_fg"]))
+                pal.setColor(QPalette.ColorRole.Button, QColor(ui["button_bg"]))
+                pal.setColor(QPalette.ColorRole.ButtonText, QColor(ui["button_fg"]))
+                pal.setColor(QPalette.ColorRole.Highlight, QColor(ui["menu_hl_bg"]))
+                pal.setColor(QPalette.ColorRole.HighlightedText, QColor(ui["menu_fg"]))
+                app.setPalette(pal)
+            except Exception:
+                pass
 
         # 1c) Tema icone dinamico in base alla luminosità dello sfondo
         from PyQt6.QtGui import QIcon
