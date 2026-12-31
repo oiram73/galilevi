@@ -89,6 +89,19 @@ jobs:
       - name: Package macOS
         if: matrix.label == 'macos'
         run: ditto -c -k --sequesterRsrc --keepParent dist/GalileVi.app GalileVi-macos.zip
+      - name: Build Windows installer
+        if: matrix.label == 'windows'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $version = (Get-Content VERSION -Raw).Trim()
+          if (-not $version) { $version = "1.1.7" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" installer\galilevi.iss
+      - uses: actions/upload-artifact@v4
+        if: matrix.label == 'windows'
+        with:
+          name: GalileVi-windows-setup
+          path: dist-installer/*.exe
       - uses: actions/upload-artifact@v4
         with:
           name: GalileVi-${{ matrix.label }}
