@@ -233,7 +233,7 @@ def _render_emoji(emoji: str, color: str, size: int = 32):
     if _custom and _custom in fams and _has_emoji_glyph(_custom):
         chosen = _custom
     else:
-        for cand in ("Noto Emoji", "Symbola", "DejaVu Sans"):
+        for cand in ("Noto Emoji", "Segoe UI Emoji", "Apple Color Emoji", "Symbola", "DejaVu Sans"):
             if cand in fams:
                 chosen = cand
                 break
