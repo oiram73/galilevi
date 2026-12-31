@@ -17112,8 +17112,8 @@ scoreAGuitarVoiceOne = \relative c' {
                 self.content_layout = QVBoxLayout(self.content)
                 self.content_layout.setContentsMargins(4, 4, 4, 4)
                 self.content_layout.setSpacing(4)
-                self.content.setVisible(expanded)
                 outer.addWidget(self.content)
+                self.content.setVisible(expanded)
 
             def add_widget(self, widget):
                 self.content_layout.addWidget(widget)
