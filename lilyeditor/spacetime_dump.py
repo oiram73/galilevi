@@ -241,7 +241,7 @@ def extract_spacetime(ly_path, cache_dir=None):
              "-I", str(Path(ly_path).parent),
              "-o", str(tmpdir / "dump"),
              str(mod_ly)],
-            capture_output=True, text=True, timeout=30
+            capture_output=True, text=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
         )
 
         if result.returncode != 0:

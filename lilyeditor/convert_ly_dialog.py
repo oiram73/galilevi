@@ -132,7 +132,7 @@ class ConvertLyDialog(QDialog):
 
         self.output.setPlainText("Esecuzione: " + " ".join(cmd) + "\n\n")
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except subprocess.TimeoutExpired:
             QMessageBox.warning(self, "Timeout", "convert-ly non ha risposto entro 120s.")
             return

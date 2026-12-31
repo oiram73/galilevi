@@ -4962,7 +4962,7 @@ scoreAGuitarVoiceOne = \relative c' {
                             if ly_cmd:
                                 try:
                                     subprocess.Popen([ly_cmd, "--silent", "-o", os.path.splitext(ens_path)[0], ens_path],
-                                                     cwd=dirname, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                                     cwd=dirname, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                                 except Exception as e:
                                     print(f"[AUTO-ENSEMBLE] Errore avvio: {e}")
 
@@ -6856,7 +6856,8 @@ scoreAGuitarVoiceOne = \relative c' {
                 ['convert-ly', '-e', filepath], 
                 stdout=subprocess.PIPE, 
                 stderr=subprocess.PIPE, 
-                text=True
+                text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
             )
             
             if risultato.returncode == 0:
