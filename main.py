@@ -11,12 +11,6 @@ os.environ.setdefault("QT_QPA_PLATFORMTHEME", "kde")
 
 # Se non siamo nel virtual environment e questo esiste, ri-esegui con il python del venv
 venv_python = os.path.join(os.path.dirname(os.path.abspath(__file__)), "venv", "bin", "python")
-if getattr(sys, "frozen", False) and len(sys.argv) > 1 and os.path.basename(sys.argv[1]) in ("export_audio.py", "export_video.py", "musicxml_import.py"):
-    import runpy
-    script = sys.argv[1]
-    sys.argv = [script] + sys.argv[2:]
-    runpy.run_path(script, run_name="__main__")
-    raise SystemExit(0)
 if (os.path.exists(venv_python)
         and sys.executable != venv_python
         and "GALILEVI_INSTALLED" not in os.environ):
@@ -136,7 +130,7 @@ def _find_lilypond():
     # 3) Fallback: path comuni
     import os as _os
     for candidate in (
-        "lilypond",
+        "/home/mario/bin/lilypond-2.24.4/bin/lilypond",
         "/usr/bin/lilypond",
         "/usr/local/bin/lilypond",
     ):
@@ -340,6 +334,9 @@ def main():
             print(f"[CLI] errore apertura {_fp}: {_e}")
 
     splash.finish(window)
+
+    from lilyeditor.update_check import check_for_updates
+    QTimer.singleShot(2500, lambda: check_for_updates(window))
 
     # Controlla LilyPond (avviso non bloccante se manca)
     if _find_lilypond() is None:
