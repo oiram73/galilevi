@@ -312,8 +312,10 @@ def main():
         Qt.TransformationMode.SmoothTransformation
     )
     
-    splash = QSplashScreen(pixmap, Qt.WindowType.WindowStaysOnTopHint)
-    splash.show()
+    splash = None
+    if sys.platform != "win32":
+        splash = QSplashScreen(pixmap, Qt.WindowType.WindowStaysOnTopHint)
+        splash.show()
     
     # Pausa NON BLOCCANTE ridotta a 1.5 secondi (1500 millisecondi)
     loop = QEventLoop()
@@ -333,7 +335,8 @@ def main():
         except Exception as _e:
             print(f"[CLI] errore apertura {_fp}: {_e}")
 
-    splash.finish(window)
+    if splash is not None:
+        splash.finish(window)
 
     from lilyeditor.update_check import check_for_updates
     QTimer.singleShot(2500, lambda: check_for_updates(window))
