@@ -7,7 +7,8 @@ Basato su PyQt6
 import sys
 import os
 os.environ["QT_LOGGING_RULES"] = "qt.widgets.layout=false" # Zittisce i borbottii dei dock
-os.environ.setdefault("QT_QPA_PLATFORMTHEME", "kde")
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("QT_QPA_PLATFORMTHEME", "kde")
 
 # Se non siamo nel virtual environment e questo esiste, ri-esegui con il python del venv
 venv_python = os.path.join(os.path.dirname(os.path.abspath(__file__)), "venv", "bin", "python")
