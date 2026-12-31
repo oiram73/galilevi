@@ -2,6 +2,7 @@
 Finestra principale dell'applicazione LilyPond Editor
 """
 import re
+import sys
 from PyQt6.QtWidgets import (
     QGroupBox, QHBoxLayout, QLabel, QSpinBox, QPushButton, QToolBar,
     QToolButton, QComboBox, QLineEdit, QVBoxLayout, QDialog, QWidget,
@@ -1007,7 +1008,6 @@ class MainWindow(QMainWindow):
         file e salta a (line, col). Se file_path e' vuoto, fallback
         al tab corrente."""
         import os
-import sys
         if not file_path:
             # Fallback: salta sul tab corrente
             ed = self.get_current_editor()
