@@ -313,10 +313,8 @@ def main():
         Qt.TransformationMode.SmoothTransformation
     )
     
-    splash = None
-    if sys.platform != "win32":
-        splash = QSplashScreen(pixmap, Qt.WindowType.WindowStaysOnTopHint)
-        splash.show()
+    splash = QSplashScreen(pixmap, Qt.WindowType.WindowStaysOnTopHint)
+    splash.show()
     
     # Pausa NON BLOCCANTE ridotta a 1.5 secondi (1500 millisecondi)
     loop = QEventLoop()
