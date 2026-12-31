@@ -2,7 +2,7 @@
 
 GalileVi is a LilyPond editor designed with particular attention to classical guitar, but usable for all instruments and ensembles.
 
-It combines a LilyPond-aware text editor with an integrated PDF viewer, point-and-click navigation between score and source, MIDI playback, bar-sequencer, quick-insert tools, fingering tools, move/copy note operations between voices, MusicXML/MIDI import and export, and audio/video export.
+It combines a LilyPond-aware text editor with an integrated PDF viewer, point-and-click navigation between score and source, MIDI playback, sequencer bar, quick-insert tools, fingering tools, move/copy note operations between voices, MusicXML/MIDI import and export, and audio/video export.
 
 ## Requirements
 
