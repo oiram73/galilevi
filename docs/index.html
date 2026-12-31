@@ -36,6 +36,7 @@ h1{font-size:clamp(3rem,8vw,5.4rem);margin:10px 0 4px;letter-spacing:.02em}.tag{
 \relative c' {
   e4 g b e
 }</pre></article>
+<article class="card"><h2>Video dimostrativo</h2><p>GalileVi in azione: editor, PDF e barra-sequencer che segue la musica.</p><video preload="metadata" onclick="openVideoZoom()" title="Zoom" style="cursor:zoom-in;width:100%;border-radius:8px" data-zoom="1" poster="screenshots/01-editor-pdf.png" ><source src="video/galilevi-demo.mp4" type="video/mp4"></video><p><button type="button" onclick="openVideoZoom()" style="cursor:pointer">⛶</button> Guarda il video</p></article>
 <article class="card"><h2>Screenshot</h2><p>Editor e PDF, tema chiaro, diteggiatura e impostazioni.</p><p><a href="screenshot.html">Guarda gli screenshot →</a></p></article>
 <article class="card"><h2>Ascoltare il MIDI con QSynth e FluidSynth</h2><p>Configurazione passo passo in ordine interfaccia: MIDI, Audio, Soundfonts, Settings.</p><p><a href="qsynth.html">Apri la guida QSynth →</a></p></article>
 </section>
@@ -44,4 +45,13 @@ h1{font-size:clamp(3rem,8vw,5.4rem);margin:10px 0 4px;letter-spacing:.02em}.tag{
 Con gratitudine a Wilbert Berendsen e a <a href="https://frescobaldi.org">Frescobaldi</a>, fonte di ispirazione.<br>Un grazie infinito anche al team di sviluppo di <a href="https://lilypond.org">LilyPond</a> per aver donato all'umanità un bellissimo software di editoria musicale senza il quale non saremmo qui.</p>
 <p><a href="https://github.com/oiram73/galilevi/blob/main/MANUALE.md">Manuale italiano</a> · <a href="https://github.com/oiram73/galilevi/blob/main/MANUAL.md">English manual</a> · <a href="https://github.com/oiram73/galilevi/issues">Segnala un problema</a></p>
 </footer>
-</main></body></html>
+</main>
+<div id="video-zoom" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center" onclick="closeVideoZoom()">
+<video id="video-zoom-player" controls style="max-width:96vw;max-height:94vh" onclick="event.stopPropagation()"><source src="video/galilevi-demo.mp4" type="video/mp4"></video>
+</div>
+<script>
+function openVideoZoom(){var o=document.getElementById("video-zoom");o.style.display="flex";var v=document.getElementById("video-zoom-player");v.play();if(o.requestFullscreen)o.requestFullscreen();}
+function closeVideoZoom(){var o=document.getElementById("video-zoom");var v=document.getElementById("video-zoom-player");v.pause();o.style.display="none";if(document.fullscreenElement)document.exitFullscreen();if(document.fullscreenElement)document.exitFullscreen();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVideoZoom();});
+</script>
+</body></html>

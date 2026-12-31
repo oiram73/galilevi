@@ -36,6 +36,7 @@ h1{font-size:clamp(3rem,8vw,5.4rem);margin:10px 0 4px;letter-spacing:.02em}.tag{
 \relative c' {
   e4 g b e
 }</pre></article>
+<article class="card"><h2>Demo video</h2><p>GalileVi in action: editor, PDF and the sequencer bar following the music.</p><video preload="metadata" onclick="openVideoZoom()" title="Zoom" style="cursor:zoom-in;width:100%;border-radius:8px" data-zoom="1" poster="screenshots/01-editor-pdf.png" ><source src="video/galilevi-demo.mp4" type="video/mp4"></video><p><button type="button" onclick="openVideoZoom()" style="cursor:pointer">⛶</button> Watch the video</p></article>
 <article class="card"><h2>Screenshots</h2><p>Editor and PDF, light theme, fingering and settings.</p><p><a href="screenshots-en.html">See screenshots →</a></p></article>
 <article class="card"><h2>Hearing MIDI with QSynth and FluidSynth</h2><p>Step-by-step setup in interface order: MIDI, Audio, Soundfonts, Settings.</p><p><a href="qsynth-en.html">Open the QSynth guide →</a></p></article>
 </section>
@@ -44,4 +45,13 @@ h1{font-size:clamp(3rem,8vw,5.4rem);margin:10px 0 4px;letter-spacing:.02em}.tag{
 With gratitude to Wilbert Berendsen and <a href="https://frescobaldi.org">Frescobaldi</a>, a source of inspiration.<br>Endless thanks also to the <a href="https://lilypond.org">LilyPond</a> development team for giving humanity beautiful music engraving software without which we would not be here.</p>
 <p><a href="https://github.com/oiram73/galilevi/blob/main/MANUALE.md">Italian manual</a> · <a href="https://github.com/oiram73/galilevi/blob/main/MANUAL.md">English manual</a> · <a href="https://github.com/oiram73/galilevi/issues">Report an issue</a></p>
 </footer>
-</main></body></html>
+</main>
+<div id="video-zoom" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center" onclick="closeVideoZoom()">
+<video id="video-zoom-player" controls style="max-width:96vw;max-height:94vh" onclick="event.stopPropagation()"><source src="video/galilevi-demo.mp4" type="video/mp4"></video>
+</div>
+<script>
+function openVideoZoom(){var o=document.getElementById("video-zoom");o.style.display="flex";var v=document.getElementById("video-zoom-player");v.play();if(o.requestFullscreen)o.requestFullscreen();}
+function closeVideoZoom(){var o=document.getElementById("video-zoom");var v=document.getElementById("video-zoom-player");v.pause();o.style.display="none";if(document.fullscreenElement)document.exitFullscreen();if(document.fullscreenElement)document.exitFullscreen();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVideoZoom();});
+</script>
+</body></html>

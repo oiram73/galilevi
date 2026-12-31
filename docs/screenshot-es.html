@@ -2,4 +2,19 @@
 <figure><img src="screenshots/01-editor-pdf.png"><figcaption>Editor LilyPond y PDF sincronizado.</figcaption></figure>
 <figure><img src="screenshots/02-editor-pdf-chiaro.png"><figcaption>Tema claro.</figcaption></figure>
 <figure><img src="screenshots/03-diteggiatura.png"><figcaption>Digitación personalizable con Ctrl+Alt+D.</figcaption></figure>
-<figure><img src="screenshots/04-impostazioni.png"><figcaption>Ajustes y temas.</figcaption></figure></div></main><div class="zoombox" id="zoombox"><img alt=""></div><script>const z=document.getElementById('zoombox');const zi=z.querySelector('img');document.querySelectorAll('.shots img').forEach(im=>im.addEventListener('click',()=>{zi.src=im.src;z.classList.add('open')}));z.addEventListener('click',()=>z.classList.remove('open'));</script></body></html>
+<figure><img src="screenshots/04-impostazioni.png"><figcaption>Ajustes y temas.</figcaption></figure><figure><img src="screenshots/05-setting-nuovo-spartito.png"><figcaption>Nueva partitura guiada: títulos y encabezados.</figcaption></figure>
+<figure><img src="screenshots/06-setting-nuovo-spartito.png"><figcaption>Nueva partitura guiada: partes y voces.</figcaption></figure>
+<figure><img src="screenshots/07-setting-nuovo-spartito.png"><figcaption>Nueva partitura guiada: ajustes de partitura.</figcaption></figure>
+</div></main><div class="zoombox" id="zoombox"><img alt=""></div><script>
+const z=document.getElementById('zoombox');const zi=z.querySelector('img');
+const imgs=[...document.querySelectorAll('.shots img')];let cur=0;
+const nav=document.createElement('div');
+nav.innerHTML='<button id="zprev" style="position:fixed;left:18px;top:50%;transform:translateY(-50%);font-size:42px;background:#0008;color:#fff;border:0;border-radius:50%;width:64px;height:64px;cursor:pointer">‹</button><button id="znext" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);font-size:42px;background:#0008;color:#fff;border:0;border-radius:50%;width:64px;height:64px;cursor:pointer">›</button><div id="zcount" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;background:#0008;padding:4px 14px;border-radius:20px"></div>';
+z.appendChild(nav);
+function show(i){cur=(i+imgs.length)%imgs.length;zi.src=imgs[cur].src;document.getElementById('zcount').textContent=(cur+1)+' / '+imgs.length;z.classList.add('open');}
+imgs.forEach((im,i)=>im.addEventListener('click',()=>show(i)));
+document.getElementById('zprev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('znext').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+z.addEventListener('click',()=>z.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(!z.classList.contains('open'))return;if(e.key==='Escape')z.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+</script></body></html>
