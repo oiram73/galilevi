@@ -167,7 +167,8 @@ class LilyPondCompiler(QThread):
                     stderr=subprocess.STDOUT,
                     text=True,
                     bufsize=1, 
-                    universal_newlines=True
+                    universal_newlines=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
                 )
                 
                 for line in process.stdout:

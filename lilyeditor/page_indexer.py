@@ -346,6 +346,7 @@ def _count_pages_from_wrapper(master_path, include_path, master_dir, log=None, s
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
         except Exception as e:
             if log:
