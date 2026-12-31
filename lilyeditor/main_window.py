@@ -3014,7 +3014,16 @@ scoreAGuitarVoiceOne = \relative c' {
         editor_font = self.settings.value("editor_font_family", "monospace", type=str)
 
         # 1) Foglio di stile globale della finestra
-        self.setStyleSheet(build_global_stylesheet(ui, gui_size, editor_size, editor_font))
+        _qss = build_global_stylesheet(ui, gui_size, editor_size, editor_font)
+        self.setStyleSheet(_qss)
+        try:
+            from PyQt6.QtWidgets import QApplication as _QApp
+            _app0 = _QApp.instance()
+            if _app0:
+                _app0.setStyleSheet(_qss)
+            self.menuBar().setStyleSheet(_qss)
+        except Exception:
+            pass
         
         # 1b) Font globale Qt (per widget senza font-size nel QSS)
         from PyQt6.QtWidgets import QApplication
