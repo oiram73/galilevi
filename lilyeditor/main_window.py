@@ -1730,7 +1730,7 @@ class MainWindow(QMainWindow):
             return tmp
         try:
             fd, path = tempfile.mkstemp(
-                prefix="galilevi_unsaved_", suffix=".ly", dir="/tmp")
+                prefix="galilevi_unsaved_", suffix=".ly")
             os.close(fd)
         except Exception:
             return None
