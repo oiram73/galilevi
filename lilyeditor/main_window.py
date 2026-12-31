@@ -608,7 +608,8 @@ class MainWindow(QMainWindow):
         # per evitare il "salto a sinistra" del primo disegno.
         # Il restoreGeometry e' normalmente applicato in load_last_file()
         # ma quello gira 50ms dopo show() -> finestra visibile che salta.
-        self._early_restore_geometry_state()
+        if sys.platform != "win32":
+            self._early_restore_geometry_state()
 
         QTimer.singleShot(50, self.delayed_startup)
         
@@ -641,7 +642,7 @@ class MainWindow(QMainWindow):
         current_dir = os.path.dirname(os.path.abspath(__file__))
         app_icon_path = os.path.join(current_dir, "..", "galilevi_icon.png")
         self.setWindowIcon(QIcon(app_icon_path))
-        self.setDockOptions(QMainWindow.DockOption.AllowNestedDocks | QMainWindow.DockOption.AnimatedDocks)
+        self.setDockOptions(QMainWindow.DockOption.AllowNestedDocks)
         # Margini finestra a zero (i separatori tra dock sono gestiti
         # dallo stile QMainWindow::separator nel tema globale).
         self.setContentsMargins(0, 0, 0, 0)
@@ -1006,6 +1007,7 @@ class MainWindow(QMainWindow):
         file e salta a (line, col). Se file_path e' vuoto, fallback
         al tab corrente."""
         import os
+import sys
         if not file_path:
             # Fallback: salta sul tab corrente
             ed = self.get_current_editor()
