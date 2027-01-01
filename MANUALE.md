@@ -1,15 +1,15 @@
 # Manuale GalileVi
 
-**Versione 1.1.7** — Editor LilyPond per chitarra classica
+**Versione 1.1.7** — Editor GNU LilyPond per chitarra classica
 
 ---
 
 ## 1. Introduzione
 
-GalileVi è un editor musicale avanzato per **LilyPond**, progettato per la
+GalileVi è un editor musicale avanzato per **GNU LilyPond**, progettato per la
 chitarra classica. Integra in un'unica applicazione:
 
-- Editor di testo con syntax highlighting LilyPond
+- Editor di testo con syntax highlighting GNU LilyPond
 - Compilazione con feedback in tempo reale
 - Visualizzatore PDF con **Point & Click** (clicchi sulla nota e vai al codice)
 - Riproduttore MIDI sincronizzato con il PDF
@@ -21,7 +21,7 @@ chitarra classica. Integra in un'unica applicazione:
 
 ## 2. Requisiti
 
-- **LilyPond** >= 2.24 (installabile da lilypond.org)
+- **GNU LilyPond** >= 2.24 (installabile da lilypond.org)
 - **Python 3.10+** con PyQt6, PyMuPDF, mido
 - **FluidSynth** (opzionale, per MIDI)
 - Linux (Arch/Manjaro, Debian/Ubuntu/Mint)
@@ -43,7 +43,7 @@ chitarra classica. Integra in un'unica applicazione:
 `Ctrl+O` — il dialogo mostra la sidebar con **Home**, **USB**, **tmp**.
 
 ### 3.4 Compilare
-`Ctrl+M` — avvia la compilazione LilyPond.
+`Ctrl+M` — avvia la compilazione GNU LilyPond.
 
 ---
 
@@ -53,7 +53,7 @@ chitarra classica. Integra in un'unica applicazione:
 - **QuickDock "Inserimento Veloce"** a sinistra (187px)
 - **Pannello MIDI** al centro in alto
 - **Editor** al centro
-- **Messaggi LilyPond** in basso al centro
+- **Messaggi GNU LilyPond** in basso al centro
 - **PDF** a destra
 
 Puoi nascondere/mostrare ogni pannello dal menu **Visualizza**.
@@ -63,7 +63,7 @@ Puoi nascondere/mostrare ogni pannello dal menu **Visualizza**.
 ## 5. Editor di testo
 
 ### 5.1 Syntax highlighting
-LilyPond con evidenziazione colori.
+GNU LilyPond con evidenziazione colori.
 
 ### 5.2 Auto-indent su Invio
 Premendo `Invio` dopo `{` indenta di +1; prima di `}` di -1.
@@ -81,7 +81,7 @@ Click sulla freccia per aprire/chiudere i blocchi `{}`.
 Evidenzia la parentesi corrispondente.
 
 ### 5.7 Autocompletamento
-`Ctrl+Spazio` completa file include o comandi LilyPond.
+`Ctrl+Spazio` completa file include o comandi GNU LilyPond.
 
 ### 5.8 Scorciatoie editor
 - `Ctrl+D` — Duplica nota/selezione
@@ -96,14 +96,14 @@ Evidenzia la parentesi corrispondente.
 ### 6.1 Compilare
 `Ctrl+M` — icona con il fulmine in toolbar.
 
-### 6.2 Scelta versione LilyPond
-**Modifica → Impostazioni → LilyPond**
+### 6.2 Scelta versione GNU LilyPond
+**Modifica → Impostazioni → GNU LilyPond**
 - **Eseguibile**: path al binario
 - **Rileva versioni**: cerca in /usr/bin, ~/bin, /opt
 
 Default: lilypond
 
-**ATTENZIONE**: LilyPond 2.26.0 ha una regressione sui glissandi.
+**ATTENZIONE**: GNU LilyPond 2.26.0 ha una regressione sui glissandi.
 Usare 2.24.4 fino a 2.26.1.
 
 ---
@@ -391,7 +391,7 @@ GalileVi include un motore di trasposizione avanzato che comprende i `\relative`
 |---|---|
 | Manuale utente | `F1` |
 | Comandi da tastiera | `Ctrl+/` |
-| Documentazione LilyPond | `F9` |
+| Documentazione GNU LilyPond | `F9` |
 
 ---
 
@@ -404,7 +404,7 @@ GalileVi include un motore di trasposizione avanzato che comprende i `\relative`
 - **Click su parole in file multipli**: il titolo o testo cliccato nel PDF-libro apre il file sorgente della pagina e posizione cliccate, anche con titoli uguali e più schede aperte.
 - **Comandi da tastiera**: Aiuto → Comandi da tastiera (`Ctrl+/`) mostra la lista aggiornata delle scorciatoie, con ricerca.
 - **Navigazione PDF**: selettore pagina più leggibile; `PagDown` e `PagUp` spostano di una pagina intera.
-- **Dimensioni pannelli**: compilare non riduce più Inserimento veloce né il lettore PDF; l'altezza del terminale Messaggi LilyPond viene mantenuta.
+- **Dimensioni pannelli**: compilare non riduce più Inserimento veloce né il lettore PDF; l'altezza del terminale Messaggi GNU LilyPond viene mantenuta.
 - **Diteggiature più leggibili**: numeri di dito e di corda ingranditi, anche per i numeri di corda continui.
 - **Correzioni**: Ctrl+Z annulla correttamente un Ctrl+D; il pannello inferiore di modifica nota non fonde più le righe vicine e preserva le ottave fuori dalla riga modificata.
 - **A proposito di GalileVi**: descrizione ampliata a tutti gli strumenti ed ensemble, scheda Caratteristiche aggiornata.
@@ -414,11 +414,11 @@ GalileVi include un motore di trasposizione avanzato che comprende i `\relative`
 ## 17. Risoluzione problemi
 
 ### Compilazione fallita
-- Controlla il pannello **Messaggi LilyPond**
+- Controlla il pannello **Messaggi GNU LilyPond**
 - Il file compila da terminale?
 
 ### Nuovo file Ctrl+N non compila
-Con LilyPond 2.26 e Guile 3, i template non devono richiamare calc-custom-stroke-text, funzione rimossa da gui.ly. Dalla versione 1.1.6 i file creati con Ctrl+N compilano senza questo errore.
+Con GNU LilyPond 2.26 e Guile 3, i template non devono richiamare calc-custom-stroke-text, funzione rimossa da gui.ly. Dalla versione 1.1.6 i file creati con Ctrl+N compilano senza questo errore.
 
 ### PDF non si aggiorna
 - Ctrl+M per ricompilare

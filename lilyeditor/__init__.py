@@ -1,5 +1,5 @@
 """
-GalileVi - Editor LilyPond avanzato.
+GalileVi - Editor GNU LilyPond avanzato.
 """
 
 from .version import get_version, get_full_version

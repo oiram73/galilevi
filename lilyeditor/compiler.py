@@ -1,5 +1,5 @@
 """
-Compilatore LilyPond
+Compilatore GNU LilyPond
 """
 
 import subprocess
@@ -188,7 +188,7 @@ class LilyPondCompiler(QThread):
                     
             except FileNotFoundError:
                 os.chdir(old_cwd)
-                self.finished.emit(False, f"LilyPond non trovato al percorso specificato:\n{LILYPOND_CMD}", None, None)
+                self.finished.emit(False, f"GNU LilyPond non trovato al percorso specificato:\n{LILYPOND_CMD}", None, None)
                 
         except Exception as e:
             self.finished.emit(False, f"Errore durante la compilazione: {str(e)}", None, None)

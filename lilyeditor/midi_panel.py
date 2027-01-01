@@ -86,7 +86,7 @@ class MidiPlayerPanel(QWidget):
         self.lbl_tempo_display.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         
         self.btn_apply_tempo = QPushButton()
-        self.btn_apply_tempo.setToolTip("Scrivi il nuovo tempo nel file LilyPond")
+        self.btn_apply_tempo.setToolTip("Scrivi il nuovo tempo nel file GNU LilyPond")
         self.btn_apply_tempo.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton))
         self.btn_apply_tempo.setFixedSize(22, 22)
         self.btn_apply_tempo.setStyleSheet("QPushButton { border: 1px solid transparent; background: transparent; border-radius: 3px; } QPushButton:hover { background: #555; border-color: #777; }")

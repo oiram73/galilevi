@@ -612,7 +612,7 @@ class PDFViewer(QWidget):
 
     @staticmethod
     def _parse_textedit_uri(uri):
-        """Estrae (file_path, line, col) da un link textedit di LilyPond.
+        """Estrae (file_path, line, col) da un link textedit di GNU LilyPond.
         Formato tipico: textedit:///path/file.ly:LINE:COL[:...]"""
         import re
         import os

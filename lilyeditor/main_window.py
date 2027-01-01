@@ -1,5 +1,5 @@
 """
-Finestra principale dell'applicazione LilyPond Editor
+Finestra principale dell'applicazione GNU LilyPond Editor
 """
 import re
 import sys
@@ -610,7 +610,7 @@ class MainWindow(QMainWindow):
         self.shortcut_play_cursor = QShortcut(QKeySequence("Ctrl+Shift+Space"), self)
         self.shortcut_play_cursor.setObjectName("Play dal cursore")
         self.shortcut_temp_lily = QShortcut(QKeySequence("Ctrl+Alt+V"), self)
-        self.shortcut_temp_lily.setObjectName("Scegli LilyPond temporaneo")
+        self.shortcut_temp_lily.setObjectName("Scegli GNU LilyPond temporaneo")
         self.shortcut_temp_lily.activated.connect(self._choose_temp_lilypond)
         self.shortcut_play_cursor.activated.connect(self._play_from_cursor)
 
@@ -645,7 +645,7 @@ class MainWindow(QMainWindow):
         self.assorbi_spazio_vuoto()
         
     def init_ui(self):
-        self.setWindowTitle("GalileVi - LilyPond Editor")
+        self.setWindowTitle("GalileVi - GNU LilyPond Editor")
         self.setGeometry(100, 100, 1200, 800)
         
         # --- IMPOSTA LA NUOVA ICONA DELL'APP ---
@@ -871,7 +871,7 @@ class MainWindow(QMainWindow):
         self.editor_dock.setAllowedAreas(allowed_areas)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.editor_dock)
         
-        self.log_dock = QDockWidget("Messaggi LilyPond", self)
+        self.log_dock = QDockWidget("Messaggi GNU LilyPond", self)
         self.log_dock.setObjectName("LogDockWidget")
         self.log_dock.setWidget(self.log_container) # <-- Modificato per usare il contenitore!
         self.log_dock.setAllowedAreas(allowed_areas)
@@ -1555,7 +1555,7 @@ class MainWindow(QMainWindow):
         filepath = getattr(ed, 'filepath', None)
         if not filepath or not os.path.exists(filepath):
             QMessageBox.warning(self, "Attenzione",
-                "Apri e salva un file LilyPond prima di rigenerare l'indice.")
+                "Apri e salva un file GNU LilyPond prima di rigenerare l'indice.")
             return
 
         try:
@@ -2026,8 +2026,8 @@ scoreAGuitarVoiceOne = \relative c' {
     def open_file(self, start_dir=None):
         if not isinstance(start_dir, str) or not start_dir:
             start_dir = getattr(self, 'current_session_root', None) or ""
-        dlg = _ThemedFileDialog(self, "Apri file LilyPond", start_dir,
-                                "LilyPond Files (*.ly *.ily);;Tutti i file (*.*)")
+        dlg = _ThemedFileDialog(self, "Apri file GNU LilyPond", start_dir,
+                                "GNU LilyPond Files (*.ly *.ily);;Tutti i file (*.*)")
         dlg.setFileMode(QFileDialog.FileMode.ExistingFile)
         file_path = ""
         if dlg.exec():
@@ -2053,8 +2053,8 @@ scoreAGuitarVoiceOne = \relative c' {
         if not ed: return
         
         start_dir = getattr(self, 'current_session_root', None) or ""
-        dlg = _ThemedFileDialog(self, "Salva file LilyPond come", start_dir,
-                                "LilyPond Files (*.ly);;Tutti i file (*.*)")
+        dlg = _ThemedFileDialog(self, "Salva file GNU LilyPond come", start_dir,
+                                "GNU LilyPond Files (*.ly);;Tutti i file (*.*)")
         dlg.setFileMode(QFileDialog.FileMode.AnyFile)
         dlg.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
         file_path = ""
@@ -2474,7 +2474,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
         Strategia: commenta SOLO le righe di comando, NON le graffe.
         Il blocco { ... } diventa una sequenza anonima (eseguita in
-        lineare da LilyPond). Marker %[R] per il decommento.
+        lineare da GNU LilyPond). Marker %[R] per il decommento.
         """
         ed = self.get_current_editor()
         if ed is None:
@@ -2675,7 +2675,7 @@ scoreAGuitarVoiceOne = \relative c' {
             if hasattr(self, 'compile_action'):
                 self.compile_action.setIcon(self.compile_icon_normal)
                 self.compile_action.setText("")
-                self.compile_action.setToolTip("Compila LilyPond (Ctrl+M)")
+                self.compile_action.setToolTip("Compila GNU LilyPond (Ctrl+M)")
                 if hasattr(self, 'compile_button') and self.compile_button:
                     self.compile_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
             return
@@ -2713,7 +2713,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 if pathlib.Path(local_gui).read_bytes() != pathlib.Path(ref_gui).read_bytes():
                     if getattr(self, "_warned_local_gui", None) != local_gui:
                         self._warned_local_gui = local_gui
-                        QMessageBox.warning(self, "gui.ly locale", "Accanto al file c'e' un gui.ly locale diverso da quello GalileVi. LilyPond usera' quello locale, con possibili differenze di diteggiatura. Soluzione: rinomina il gui.ly locale oppure aggiornalo con quello GalileVi.")
+                        QMessageBox.warning(self, "gui.ly locale", "Accanto al file c'e' un gui.ly locale diverso da quello GalileVi. GNU LilyPond usera' quello locale, con possibili differenze di diteggiatura. Soluzione: rinomina il gui.ly locale oppure aggiornalo con quello GalileVi.")
         except Exception:
             pass
 
@@ -2770,7 +2770,7 @@ scoreAGuitarVoiceOne = \relative c' {
         self.compiler.compile(filepath, self.on_compile_complete, self.handle_compiler_output)
 
     def _choose_temp_lilypond(self):
-        """Scelta temporanea (non persistente) dell'eseguibile LilyPond.
+        """Scelta temporanea (non persistente) dell'eseguibile GNU LilyPond.
         Ctrl+Alt+V. Override valido per la sessione corrente; le
         Impostazioni salvate non vengono toccate."""
         import os as _os, glob as _glob
@@ -2807,7 +2807,7 @@ scoreAGuitarVoiceOne = \relative c' {
         if getattr(self, "_temp_lilypond_cmd", None) in candidates:
             cur_idx = 1 + candidates.index(self._temp_lilypond_cmd)
         choice, ok = QInputDialog.getItem(
-            self, "Versione LilyPond temporanea",
+            self, "Versione GNU LilyPond temporanea",
             "Eseguibile per la prossima compilazione\n"
             "(NON modifica le impostazioni salvate):",
             labels, cur_idx, False)
@@ -2817,12 +2817,12 @@ scoreAGuitarVoiceOne = \relative c' {
             self._temp_lilypond_cmd = None
             self.compiler.lilypond_cmd_override = None
             self.status_bar.showMessage(
-                "LilyPond: uso impostazioni salvate.", 4000)
+                "GNU LilyPond: uso impostazioni salvate.", 4000)
             return
         self._temp_lilypond_cmd = choice
         self.compiler.lilypond_cmd_override = choice
         self.status_bar.showMessage(
-            f"LilyPond temporaneo: {choice}", 6000)
+            f"GNU LilyPond temporaneo: {choice}", 6000)
 
     def _make_icon_action(self, theme_name, fallback, force_emoji=False):
         # Forza sempre breeze-dark se non specificato (Strada A)
@@ -3834,25 +3834,25 @@ scoreAGuitarVoiceOne = \relative c' {
         
         import_musicxml_action = QAction("&Importa MusicXML...", self)
         import_musicxml_action.setStatusTip(
-            "Importa un file MusicXML in LilyPond (via musicxml2ly)")
+            "Importa un file MusicXML in GNU LilyPond (via musicxml2ly)")
         import_musicxml_action.triggered.connect(self.import_musicxml)
         file_menu.addAction(import_musicxml_action)
 
         import_midi_action = QAction("Importa &MIDI...", self)
         import_midi_action.setStatusTip(
-            "Importa un file MIDI in LilyPond (via midi2ly)")
+            "Importa un file MIDI in GNU LilyPond (via midi2ly)")
         import_midi_action.triggered.connect(self.import_midi)
         file_menu.addAction(import_midi_action)
         
         export_audio_action = QAction("Esporta &Audio (OGG/MP3/WAV)...", self)
         export_audio_action.setStatusTip(
-            "Esporta il file corrente come audio (via LilyPond + FluidSynth)")
+            "Esporta il file corrente come audio (via GNU LilyPond + FluidSynth)")
         export_audio_action.triggered.connect(self.export_audio)
         file_menu.addAction(export_audio_action)
         
         export_video_action = QAction("Esporta &Video (MP4)...", self)
         export_video_action.setStatusTip(
-            "Esporta il file corrente come video con barra-sequencer (via LilyPond + FluidSynth + ffmpeg)")
+            "Esporta il file corrente come video con barra-sequencer (via GNU LilyPond + FluidSynth + ffmpeg)")
         export_video_action.triggered.connect(self.export_video)
         file_menu.addAction(export_video_action)
         
@@ -4023,7 +4023,7 @@ scoreAGuitarVoiceOne = \relative c' {
         reindent_action = QAction("&Reindenta tutto il file", self)
         reindent_action.setShortcut(QKeySequence("Ctrl+Shift+I"))
         reindent_action.setToolTip(
-            "Riformatta l'indentazione di tutto il file LilyPond "
+            "Riformatta l'indentazione di tutto il file GNU LilyPond "
             "(stesso motore di Frescobaldi).")
         reindent_action.triggered.connect(self.reindent_current_file)
         edit_menu.addAction(reindent_action)
@@ -4073,7 +4073,7 @@ scoreAGuitarVoiceOne = \relative c' {
         # --- MENU PER IL PERCORSO DI INCLUSIONE E IMPOSTAZIONI ---
         edit_menu.addSeparator()
         # (L'azione "Imposta cartella inclusioni (gui.ly)..." e' stata
-        # spostata in Modifica -> Impostazioni -> sezione LilyPond.)
+        # spostata in Modifica -> Impostazioni -> sezione GNU LilyPond.)
         
         settings_action = QAction("⚙️ &Impostazioni...", self)
         settings_action.setShortcut(QKeySequence("Ctrl+Alt+S"))
@@ -4082,14 +4082,14 @@ scoreAGuitarVoiceOne = \relative c' {
         # ------------------------------------------
         
         build_menu = menubar.addMenu("&Compila")
-        compile_action = QAction("&Compila LilyPond", self)
+        compile_action = QAction("&Compila GNU LilyPond", self)
         compile_action.setShortcut(QKeySequence("ctrl+m"))
         compile_action.triggered.connect(self.compile_lilypond)
         build_menu.addAction(compile_action)
 
         # --- AGGIUNTA VOCE CONVERT-LY ---
         convert_action = QAction("Aggiorna con &convert-ly", self)
-        convert_action.setToolTip("Aggiorna la sintassi del file alla versione corrente di LilyPond")
+        convert_action.setToolTip("Aggiorna la sintassi del file alla versione corrente di GNU LilyPond")
         convert_action.setShortcut("Ctrl+Shift+C")
         convert_action.triggered.connect(self.open_convert_ly_dialog)
         build_menu.addAction(convert_action)
@@ -4185,8 +4185,8 @@ scoreAGuitarVoiceOne = \relative c' {
 
         help_menu.addSeparator()
 
-        # Documentazione LilyPond (F9)
-        lily_docs_action = QAction("📖 &Documentazione LilyPond", self)
+        # Documentazione GNU LilyPond (F9)
+        lily_docs_action = QAction("📖 &Documentazione GNU LilyPond", self)
         lily_docs_action.setShortcut(QKeySequence("F9"))
         lily_docs_action.triggered.connect(self.open_lilypond_docs)
         help_menu.addAction(lily_docs_action)
@@ -4439,7 +4439,7 @@ scoreAGuitarVoiceOne = \relative c' {
         self.compile_icon_normal = icon
 
         self.compile_action = QAction(self.compile_icon_normal, "", self)
-        self.compile_action.setToolTip("Compila LilyPond (Ctrl+M)")
+        self.compile_action.setToolTip("Compila GNU LilyPond (Ctrl+M)")
         self.compile_action.triggered.connect(self.compile_lilypond)
         toolbar.addAction(self.compile_action)
         
@@ -4723,7 +4723,7 @@ scoreAGuitarVoiceOne = \relative c' {
         midi_path = base_no_ext + '.midi'
         mid_path = base_no_ext + '.mid'
         
-        # Rete di sicurezza: se LilyPond o il compilatore hanno alterato il nome per via dei punti
+        # Rete di sicurezza: se GNU LilyPond o il compilatore hanno alterato il nome per via dei punti
         # GalileVi prova a indovinare tutte le varianti generate!
         if not os.path.exists(pdf_path):
             cartella = os.path.dirname(file_path)
@@ -4944,7 +4944,7 @@ scoreAGuitarVoiceOne = \relative c' {
             self.compile_action.setEnabled(True)
             self.compile_action.setIcon(self.compile_icon_normal)
             self.compile_action.setText("")
-            self.compile_action.setToolTip("Compila LilyPond (Ctrl+M)")
+            self.compile_action.setToolTip("Compila GNU LilyPond (Ctrl+M)")
             
             # Nasconde di nuovo il testo e mostra la faccia di Galileo
             if hasattr(self, 'compile_button') and self.compile_button:
@@ -5325,7 +5325,7 @@ scoreAGuitarVoiceOne = \relative c' {
             if hasattr(self, '_midi_time_timer'):
                 self._midi_time_timer.start()
         else:
-            QMessageBox.information(self, "Info", "Nessun MIDI caricato. Compila prima il file LilyPond.")
+            QMessageBox.information(self, "Info", "Nessun MIDI caricato. Compila prima il file GNU LilyPond.")
     
     def _on_seek_display_update(self, current_sec, total_sec):
         player = getattr(self.midi_viewer, 'player', None)
@@ -5455,7 +5455,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
     def _play_from_cursor(self):
         """Play dal cursore: prende la misura in cui si trova il cursore
-        nell'editor LilyPond attivo e fa partire il MIDI da quel punto."""
+        nell'editor GNU LilyPond attivo e fa partire il MIDI da quel punto."""
         ed = self.get_current_editor()
         if ed is None:
             return
@@ -5466,7 +5466,7 @@ scoreAGuitarVoiceOne = \relative c' {
             return
         if not self.midi_viewer.current_midi:
             QMessageBox.information(self, "Info",
-                "Nessun MIDI caricato. Compila prima il file LilyPond.")
+                "Nessun MIDI caricato. Compila prima il file GNU LilyPond.")
             return
 
         pdf_path = getattr(self.pdf_viewer, 'pdf_path', None) or getattr(self.pdf_viewer, 'current_pdf', None)
@@ -6382,7 +6382,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
 
     def import_musicxml(self):
-        """Importa un file MusicXML in LilyPond usando musicxml2ly."""
+        """Importa un file MusicXML in GNU LilyPond usando musicxml2ly."""
         import os
         from PyQt6.QtCore import QProcess, QSettings
         from PyQt6.QtWidgets import QFileDialog, QMessageBox
@@ -6397,7 +6397,7 @@ scoreAGuitarVoiceOne = \relative c' {
         default_out = os.path.join(os.path.dirname(musicxml_path), base + ".ly")
         out_path, _ = QFileDialog.getSaveFileName(
             self, "Salva come .ly", default_out,
-            "LilyPond (*.ly);;Tutti i file (*)")
+            "GNU LilyPond (*.ly);;Tutti i file (*)")
         if not out_path:
             return
         if not out_path.endswith(".ly"):
@@ -6482,7 +6482,7 @@ scoreAGuitarVoiceOne = \relative c' {
         dlg.exec()
 
     def import_midi(self):
-        """Importa un file MIDI in LilyPond usando l'importatore nativo Python."""
+        """Importa un file MIDI in GNU LilyPond usando l'importatore nativo Python."""
         import os
         from PyQt6.QtWidgets import QFileDialog, QMessageBox
         from .midi_importer import convert_midi_to_lilypond
@@ -6497,7 +6497,7 @@ scoreAGuitarVoiceOne = \relative c' {
         default_out = os.path.join(os.path.dirname(midi_path), base + ".ly")
         out_path, _ = QFileDialog.getSaveFileName(
             self, "Salva come .ly", default_out,
-            "LilyPond (*.ly);;Tutti i file (*)")
+            "GNU LilyPond (*.ly);;Tutti i file (*)")
         if not out_path:
             return
         if not out_path.endswith(".ly"):
@@ -6878,7 +6878,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 QMessageBox.information(
                     self, 
                     "Convert-ly", 
-                    "Il file è stato aggiornato con successo alla sintassi corrente di LilyPond!"
+                    "Il file è stato aggiornato con successo alla sintassi corrente di GNU LilyPond!"
                 )
                 self.status_bar.showMessage("File aggiornato con convert-ly", 3000)
             else:
@@ -7127,7 +7127,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
             # Strategia D: l'indice dice la pagina, ma il testo cliccato
             # (es. "FA#M") NON e' nel contenuto di nessun file .ly: viene
-            # generato da LilyPond da qualche meccanismo esterno. Pero' il
+            # generato da GNU LilyPond da qualche meccanismo esterno. Pero' il
             # NOME del file .ly spesso lo contiene (es. 032lezioneFA#M-ai.ly).
             # Cerchiamo tra i .ly raggiungibili dal master uno il cui nome
             # (senza estensione) contenga una delle parole del testo.
@@ -7688,7 +7688,7 @@ scoreAGuitarVoiceOne = \relative c' {
     
 
     def update_window_title(self):
-        app_name = "GalileVi - LilyPond Editor"
+        app_name = "GalileVi - GNU LilyPond Editor"
         # Controlla se c'è una sessione attiva
         session_name = getattr(self, 'current_session_name', None)
         prefix = f"{session_name}: " if session_name else ""
@@ -7705,7 +7705,7 @@ scoreAGuitarVoiceOne = \relative c' {
     def open_lilypond_docs(self):
         from PyQt6.QtGui import QDesktopServices
         from PyQt6.QtCore import QUrl
-        # Apre direttamente la pagina dei manuali italiani di LilyPond nel browser predefinito
+        # Apre direttamente la pagina dei manuali italiani di GNU LilyPond nel browser predefinito
         QDesktopServices.openUrl(QUrl("https://lilypond.org/manuals.it.html"))
 
     def extract_parts(self):
@@ -8040,7 +8040,7 @@ scoreAGuitarVoiceOne = \relative c' {
         info_layout.addSpacing(15)
 
         # Descrizione
-        desc_label = QLabel("Editor musicale avanzato per LilyPond,\nprogettato con particolare attenzione alla chitarra classica,\nma perfettamente utilizzabile per tutti gli strumenti e gli ensemble.")
+        desc_label = QLabel("Editor musicale avanzato per GNU LilyPond,\nprogettato con particolare attenzione alla chitarra classica,\nma perfettamente utilizzabile per tutti gli strumenti e gli ensemble.")
         desc_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         info_layout.addWidget(desc_label)
         info_layout.addSpacing(15)
@@ -8087,7 +8087,7 @@ scoreAGuitarVoiceOne = \relative c' {
             "<li>Diff delle modifiche esterne e aggiornamento convert-ly assistito</li>"
             "<li>Gestione intelligente delle sessioni e multi-book PDF</li>"
             "</ul>"
-            "<br><p><i>Sviluppato in Python con PyQt6, PyMuPDF, python-ly e LilyPond.</i></p>"
+            "<br><p><i>Sviluppato in Python con PyQt6, PyMuPDF, python-ly e GNU LilyPond.</i></p>"
         )
         feat_label = QLabel(testo_feat)
         feat_label.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
@@ -9072,7 +9072,7 @@ scoreAGuitarVoiceOne = \relative c' {
         lay_gen.addLayout(h_gui)
 
         h_editor = QHBoxLayout()
-        h_editor.addWidget(QLabel("Dimensione testo Codice LilyPond:"))
+        h_editor.addWidget(QLabel("Dimensione testo Codice GNU LilyPond:"))
         spin_editor = QSpinBox()
         spin_editor.setRange(8, 36)
         spin_editor.setValue(self.settings.value("editor_font_size", 12, type=int))
@@ -9248,7 +9248,7 @@ scoreAGuitarVoiceOne = \relative c' {
         tab_ly = QWidget()
         lay_ly = QVBoxLayout(tab_ly)
 
-        grp_lily = QGroupBox("Eseguibile LilyPond")
+        grp_lily = QGroupBox("Eseguibile GNU LilyPond")
         lay_lily_g = QVBoxLayout(grp_lily)
         h_lily = QHBoxLayout()
         h_lily.addWidget(QLabel("Eseguibile:"))
@@ -9480,7 +9480,7 @@ scoreAGuitarVoiceOne = \relative c' {
         tabs.addTab(tab_gen, "Generale")
         tabs.addTab(tab_app, "Aspetto")
         tabs.addTab(tab_tb, "Toolbar")
-        tabs.addTab(tab_ly, "LilyPond e PDF")
+        tabs.addTab(tab_ly, "GNU LilyPond e PDF")
 
         main_layout.addSpacing(10)
         btn_layout = QHBoxLayout()
@@ -9810,7 +9810,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 else:
                     new_marks = ""
                 result.append(cur_pitch + new_marks)
-                # LilyPond CONTA le note "g4\\rest" per il tracking
+                # GNU LilyPond CONTA le note "g4\\rest" per il tracking
                 # \\relative: vanno trattate come note normali.
                 prev_p = cur_pitch
                 prev_o = t_oct
@@ -10328,7 +10328,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
                     # Durata "effettiva" per ogni evento della voce: se non
                     # c'e' un Length esplicito nel testo, eredita l'ultima
-                    # durata esplicita vista (LilyPond fa cosi').
+                    # durata esplicita vista (GNU LilyPond fa cosi').
                     # IMPORTANTE: includere ANCHE le pause (kind="rest"):
                     # anche r4 aggiorna l'ultima durata vista.
                     eff_dur_map = {}
@@ -11502,7 +11502,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
     @staticmethod
     def _beats_to_lily_durations(beats):
-        """Spezza un valore in beat in componenti LilyPond standard.
+        """Spezza un valore in beat in componenti GNU LilyPond standard.
         Es. 2.5 -> ['2', '8']  |  1.0 -> ['4']  |  0.75 -> ['8', '16']"""
         # (beats, nome lilypond)
         units = [
@@ -11536,7 +11536,7 @@ scoreAGuitarVoiceOne = \relative c' {
         return "4"
 
     # ------------------------------------------------------------------
-    # Gestione ottave (relative mode di LilyPond)
+    # Gestione ottave (relative mode di GNU LilyPond)
     # ------------------------------------------------------------------
 
     @staticmethod
@@ -11579,7 +11579,7 @@ scoreAGuitarVoiceOne = \relative c' {
         """Ritorna '' / " / "*n per far suonare la nota
         (target_pitch) esattamente all'ottava target_octave a partire
         dalla nota precedente (prev_pitch, prev_octave).
-        Tiene conto della regola di LilyPond relative mode:
+        Tiene conto della regola di GNU LilyPond relative mode:
         senza marks, la nota va nell'ottava piu' vicina (intervallo <= quarta).
         """
         pc_t = MainWindow._letter_index(target_pitch, lang)
@@ -11588,12 +11588,12 @@ scoreAGuitarVoiceOne = \relative c' {
         # Differenza pitch-class grezza, in [-11..+11]
         diff = pc_t - pc_p
 
-        # Regola LilyPond \relative: la nota senza marks va nell'ottava
+        # Regola GNU LilyPond \relative: la nota senza marks va nell'ottava
         # che minimizza l'intervallo in semitoni.
         #   |diff| <= 6 -> stessa ottava della precedente
         #   diff > 6    -> una ottava sotto (per ridurre +7..+11 a -5..-1)
         #   diff <= -6  -> una ottava sopra (per ridurre -6..-11 a +6..+1)
-        #   (il tritone -6 va all'acuto per matchare LilyPond)
+        #   (il tritone -6 va all'acuto per matchare GNU LilyPond)
         if diff > 3:
             natural_oct = prev_octave - 1
         elif diff < -3:
@@ -11631,7 +11631,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
     def _compute_abs_octave_of_note(self, text, ev, events=None):
         """Calcola l'ottava assoluta di una nota applicando la regola
-        \relative di LilyPond tra note successive:
+        \relative di GNU LilyPond tra note successive:
           - senza marks, la nota va nell'ottava che rende minimo
             l'intervallo in semitoni (tie -> sopra).
         """
@@ -11711,7 +11711,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 else:
                     letter = "c"
                     marks = ""
-                # NB: LilyPond CONTA le note "g4\\rest" per il tracking
+                # NB: GNU LilyPond CONTA le note "g4\\rest" per il tracking
                 # \\relative (verificato con \\displayLilyMusic). Non skip.
 
                 pc_cur = self._letter_index(letter, lang)
@@ -11724,7 +11724,7 @@ scoreAGuitarVoiceOne = \relative c' {
                     pc_prev = self._letter_index(prev_letter, lang)
                     prev_oct_ref = prev_oct
 
-                # Regola LilyPond: minimizza l'intervallo in semitoni
+                # Regola GNU LilyPond: minimizza l'intervallo in semitoni
                 diff = pc_cur - pc_prev
                 if diff > 3:
                     natural = prev_oct_ref - 1
@@ -11923,7 +11923,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 edits.append((char_start, char_start + tok_len,
                               cur_pitch + new_marks))
 
-            # LilyPond CONTA le note "g4\\rest" per il tracking
+            # GNU LilyPond CONTA le note "g4\\rest" per il tracking
             # \\relative (verificato con \\displayLilyMusic): vanno
             # trattate come note normali.
             prev_pitch, prev_oct = cur_pitch, tgt_oct
@@ -11936,7 +11936,7 @@ scoreAGuitarVoiceOne = \relative c' {
             chord_pitches = ev.get("pitches") or []
             if len(chord_pitches) > 1:
                 positions = ev.get("chord_positions") or []
-                # ATTENZIONE: LilyPond usa il PRIMO pitch dell'accordo
+                # ATTENZIONE: GNU LilyPond usa il PRIMO pitch dell'accordo
                 # come riferimento per la nota successiva.  Quindi il
                 # loop interno usa variabili locali e NON tocca
                 # prev_pitch/prev_oct (che restano il primo pitch).
@@ -13328,7 +13328,7 @@ scoreAGuitarVoiceOne = \relative c' {
         conflict = result.get("conflict_event")
         conflict_span = result.get("conflict_span")
 
-        # 3b) In LilyPond la durata si eredita: se identica all'ultima
+        # 3b) In GNU LilyPond la durata si eredita: se identica all'ultima
         # scritta nella voce target, ometterla.
         _pref = result.get("prefix") or ""
         _rests = re.findall(r"[rRs](\d+\.*)(?:\*\d+)?", _pref)
@@ -15179,7 +15179,7 @@ scoreAGuitarVoiceOne = \relative c' {
                 ed.setTextCursor(cursor)
             return
 
-        # Tonde e quadre: LilyPond vuole '(' subito dopo la prima
+        # Tonde e quadre: GNU LilyPond vuole '(' subito dopo la prima
         # nota/accordo e ')' subito dopo l'ultima, NON includendo
         # eventuali '|', spazi, '}' finali.
         # Es: <c>\ <d>\ <e>| -> <c>( <d> <e>)|  NON  (<c> <d> <e>|)
@@ -15622,7 +15622,7 @@ scoreAGuitarVoiceOne = \relative c' {
         p1 = b1.position() + max(0, c1 - 1)
         p2 = b2.position() + max(0, c2 - 1)
         text = ed.toPlainText()
-        # Il link di LilyPond punta a uno SPAZIO prima della nota, non
+        # Il link di GNU LilyPond punta a uno SPAZIO prima della nota, non
         # alla nota stessa. Skippa gli spazi per arrivare al primo
         # carattere della nota.
         while p1 < len(text) and text[p1] in ' \t':
@@ -15682,7 +15682,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
     @staticmethod
     def _link_to_token_index(tokens, link_col_1based):
-        """Data la colonna (1-based) del link LilyPond, ritorna
+        """Data la colonna (1-based) del link GNU LilyPond, ritorna
         l'indice del token python-ly che la contiene, o -1.
         I link puntano spesso all'ultimo carattere del token:
         se la colonna e' esattamente dopo la fine del token,
@@ -16138,7 +16138,7 @@ scoreAGuitarVoiceOne = \relative c' {
 
     @staticmethod
     def _split_pitch_modifiers(p):
-        """Splitta un pitch LilyPond sui '-' a depth 0.
+        """Splitta un pitch GNU LilyPond sui '-' a depth 0.
         Es: "f-4-\\dm-\\tweak #'extra-offset #'(.5 . -8)-\\2"
             -> ['f', '4', '\\dm', "\\tweak #'extra-offset #'(.5 . -8)", '\\2']"""
         parts = []

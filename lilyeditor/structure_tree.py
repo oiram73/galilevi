@@ -1,6 +1,6 @@
 """Structure tree dock for GalileVi.
 
-Parses the current LilyPond editor text and shows a hierarchical tree of:
+Parses the current GNU LilyPond editor text and shows a hierarchical tree of:
   - top-level variable assignments (name = ...)
   - \\score, \\book, \\bookpart blocks
   - \\new Context directives at any depth within those blocks

@@ -2,7 +2,7 @@
 Temi e colori per GalileVi.
 
 Ogni tema ha DUE sezioni:
-  - "editor": colori per l'editor LilyPond (syntax highlighting)
+  - "editor": colori per l'editor GNU LilyPond (syntax highlighting)
   - "ui":     colori per l'interfaccia (menu, toolbar, dock, dialog)
 """
 

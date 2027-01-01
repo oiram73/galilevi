@@ -173,7 +173,7 @@ class MIDIPlayer(QThread):
 
             # Conta i "momenti" (time slot) raggruppando le note che
             # iniziano nello stesso istante (con tolleranza 5ms).
-            # Necessario per MIDI multi-strumento: LilyPond puo' generare
+            # Necessario per MIDI multi-strumento: GNU LilyPond puo' generare
             # i time di piu' strumenti con micro-differenze (es. 0ms, 1ms,
             # 2ms) anche se suonano "insieme".
             SLOT_TOLERANCE_SEC = 0.005  # 5ms

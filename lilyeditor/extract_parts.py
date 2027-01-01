@@ -220,7 +220,7 @@ def extract_parts_dialog(parent, ed, status_bar):
         QMessageBox.information(
             parent, "Estrai parti",
             "Questo file ha gia' blocchi \\book con \\bookOutputSuffix.\n\n"
-            "LilyPond genera gia' i PDF delle singole parti automaticamente "
+            "GNU LilyPond genera gia' i PDF delle singole parti automaticamente "
             "compilando questo file. Non serve estrarre nulla.")
         return
 

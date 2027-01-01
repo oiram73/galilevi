@@ -1,15 +1,15 @@
 # GalileVi Manual
 
-**Version 1.1.7** — LilyPond Editor for Classical Guitar
+**Version 1.1.7** — GNU LilyPond Editor for Classical Guitar
 
 ---
 
 ## 1. Introduction
 
-GalileVi is an advanced music editor for **LilyPond**, designed for
+GalileVi is an advanced music editor for **GNU LilyPond**, designed for
 classical guitar. It integrates into a single application:
 
-- Text editor with LilyPond syntax highlighting
+- Text editor with GNU LilyPond syntax highlighting
 - Compilation with real-time feedback
 - PDF viewer with **Point & Click** (click on a note and jump to the code)
 - MIDI player synchronized with the PDF
@@ -21,7 +21,7 @@ classical guitar. It integrates into a single application:
 
 ## 2. Requirements
 
-- **LilyPond** >= 2.24 (from lilypond.org)
+- **GNU LilyPond** >= 2.24 (from lilypond.org)
 - **Python 3.10+** with PyQt6, PyMuPDF, mido
 - **FluidSynth** (optional, for MIDI)
 - Linux (Arch/Manjaro, Debian/Ubuntu/Mint)
@@ -43,7 +43,7 @@ classical guitar. It integrates into a single application:
 `Ctrl+O` — the dialog shows a sidebar with **Home**, **USB**, **tmp**.
 
 ### 3.4 Compile
-`Ctrl+M` — starts LilyPond compilation.
+`Ctrl+M` — starts GNU LilyPond compilation.
 
 ---
 
@@ -53,7 +53,7 @@ classical guitar. It integrates into a single application:
 - **QuickDock "Quick Insert"** on the left (187px)
 - **MIDI panel** in the upper center
 - **Editor** in the center
-- **LilyPond Messages** in the lower center
+- **GNU LilyPond Messages** in the lower center
 - **PDF** on the right
 
 You can hide/show each panel from the **View** menu.
@@ -63,7 +63,7 @@ You can hide/show each panel from the **View** menu.
 ## 5. Text Editor
 
 ### 5.1 Syntax highlighting
-LilyPond with color highlighting.
+GNU LilyPond with color highlighting.
 
 ### 5.2 Auto-indent on Enter
 Pressing `Enter` after `{` indents by +1; before `}` by -1.
@@ -81,7 +81,7 @@ Click the arrow to open/close `{}` blocks.
 Highlights the corresponding bracket.
 
 ### 5.7 Autocompletion
-`Ctrl+Space` completes include files or LilyPond commands.
+`Ctrl+Space` completes include files or GNU LilyPond commands.
 
 ### 5.8 Editor shortcuts
 - `Ctrl+D` — Duplicate note/selection
@@ -96,14 +96,14 @@ Highlights the corresponding bracket.
 ### 6.1 Compile
 `Ctrl+M` — lightning icon in the toolbar.
 
-### 6.2 LilyPond version selection
-**Edit → Settings → LilyPond**
+### 6.2 GNU LilyPond version selection
+**Edit → Settings → GNU LilyPond**
 - **Executable**: path to the binary
 - **Detect versions**: searches /usr/bin, ~/bin, /opt
 
 Default: lilypond
 
-**WARNING**: LilyPond 2.26.0 has a glissando regression.
+**WARNING**: GNU LilyPond 2.26.0 has a glissando regression.
 Use 2.24.4 until 2.26.1.
 
 ---
@@ -384,7 +384,7 @@ GalileVi includes an advanced transposition engine that understands `\relative` 
 |---|---|
 | User manual | `F1` |
 | Keyboard shortcuts | `Ctrl+/` |
-| LilyPond documentation | `F9` |
+| GNU LilyPond documentation | `F9` |
 
 ---
 
@@ -397,7 +397,7 @@ GalileVi includes an advanced transposition engine that understands `\relative` 
 - **Word clicks in multi-file projects**: a title or text clicked in the book PDF opens the source file for the clicked page and position, even with identical titles and several tabs open.
 - **Keyboard shortcuts**: Help → Keyboard shortcuts (`Ctrl+/`) shows the up-to-date shortcut list, with search.
 - **PDF navigation**: more readable page selector; `PageDown` and `PageUp` move by a whole page.
-- **Panel sizes**: compiling no longer shrinks Quick Insert or the PDF viewer; the LilyPond Messages terminal height is preserved.
+- **Panel sizes**: compiling no longer shrinks Quick Insert or the PDF viewer; the GNU LilyPond Messages terminal height is preserved.
 - **More readable fingerings**: larger fingering and string numbers, including continuous string numbers.
 - **Fixes**: Ctrl+Z correctly undoes Ctrl+D; the lower inline-note panel no longer merges neighbouring lines and preserves octaves outside the edited line.
 - **About GalileVi**: description broadened to all instruments and ensembles, updated Features page.
@@ -407,10 +407,10 @@ GalileVi includes an advanced transposition engine that understands `\relative` 
 ## 17. Troubleshooting
 
 ### Compilation failed
-Check the LilyPond path in Settings and the `gui.ly` folder.
+Check the GNU LilyPond path in Settings and the `gui.ly` folder.
 
 ### New Ctrl+N file does not compile
-With LilyPond 2.26 and Guile 3, templates must not call calc-custom-stroke-text, a function removed from gui.ly. Since version 1.1.6, files created with Ctrl+N compile without this error.
+With GNU LilyPond 2.26 and Guile 3, templates must not call calc-custom-stroke-text, a function removed from gui.ly. Since version 1.1.6, files created with Ctrl+N compile without this error.
 
 ### PDF not updating
 Make sure the `.ly` file has been saved and compiled without errors.

@@ -1,4 +1,4 @@
-"""Mapping lingua -> canonico per le note LilyPond.
+"""Mapping lingua -> canonico per le note GNU LilyPond.
 
 Il canonico interno e': lettera [a-g] + alterazione in
 {eses, es, '', is, isis}.  Esempi:
@@ -103,7 +103,7 @@ def _get_table(lang):
 # API
 # ---------------------------------------------------------------------
 def get_file_language(text):
-    """Legge `\\language "..."` dal testo. Default LilyPond: nederlands."""
+    """Legge `\\language "..."` dal testo. Default GNU LilyPond: nederlands."""
     m = re.search(r'\\language\s+"([^"]+)"', text)
     if not m:
         return "nederlands"

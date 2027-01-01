@@ -40,7 +40,7 @@ def _find_main_voice(text):
 
 
 def _tokenize_lily(text):
-    """Tokenizza il codice LilyPond in modo semplice."""
+    """Tokenizza il codice GNU LilyPond in modo semplice."""
     tokens = []
     i = 0
     while i < len(text):

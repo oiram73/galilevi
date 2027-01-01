@@ -1,4 +1,4 @@
-"""Dialogo per applicare font personalizzati al markup LilyPond."""
+"""Dialogo per applicare font personalizzati al markup GNU LilyPond."""
 
 import re
 
@@ -14,7 +14,7 @@ def run_font_dialog(ed, parent, status_bar):
     """Versione estratta di insert_font_markup.
 
     Parametri:
-        ed: l'editor LilyPond corrente (con .textCursor() e .insertText())
+        ed: l'editor GNU LilyPond corrente (con .textCursor() e .insertText())
         parent: QWidget padre per il dialogo modale
         status_bar: barra di stato per i messaggi di feedback
     """

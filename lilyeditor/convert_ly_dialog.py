@@ -1,4 +1,4 @@
-"""Dialog per convert-ly: mostra diff e applica conversione LilyPond."""
+"""Dialog per convert-ly: mostra diff e applica conversione GNU LilyPond."""
 import os
 import subprocess
 import difflib
@@ -30,7 +30,7 @@ def _find_convert_ly():
 class ConvertLyDialog(QDialog):
     def __init__(self, parent=None, file_path=None):
         super().__init__(parent)
-        self.setWindowTitle("convert-ly — aggiorna versione LilyPond")
+        self.setWindowTitle("convert-ly — aggiorna versione GNU LilyPond")
         self.resize(900, 700)
         self._converted_text = None
         self._original_text = None
@@ -100,8 +100,8 @@ class ConvertLyDialog(QDialog):
     def _browse(self):
         start = os.path.dirname(self.edit_path.text()) if self.edit_path.text() else os.path.expanduser("~")
         path, _ = QFileDialog.getOpenFileName(
-            self, "Scegli file LilyPond", start,
-            "LilyPond (*.ly);;Tutti i file (*)"
+            self, "Scegli file GNU LilyPond", start,
+            "GNU LilyPond (*.ly);;Tutti i file (*)"
         )
         if path:
             self.edit_path.setText(path)
@@ -267,7 +267,7 @@ class ConvertLyDialog(QDialog):
         out, _ = QFileDialog.getSaveFileName(
             self, "Salva convertito come",
             self._target_path or os.path.expanduser("~"),
-            "LilyPond (*.ly);;Tutti i file (*)"
+            "GNU LilyPond (*.ly);;Tutti i file (*)"
         )
         if not out:
             return

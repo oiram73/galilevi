@@ -118,7 +118,7 @@ def split_parts_dialog(parent, ed, status_bar):
     if _has_explicit_books(text):
         QMessageBox.information(
             parent, "Scomponi",
-            "Questo file ha gia' blocchi \\book. LilyPond genera gia' "
+            "Questo file ha gia' blocchi \\book. GNU LilyPond genera gia' "
             "i PDF delle parti. Non serve scomporlo.")
         return
 

@@ -47,7 +47,7 @@ def _find_notes_in_block(text, block_start, block_end):
 
 def _abs_octave(letter, marks):
     """Dato letter (c..b) e marks (', '') calcola ottava assoluta
-    nel modo assoluto LilyPond: c = ottava 3, c' = 4, c'' = 5, c, = 2."""
+    nel modo assoluto GNU LilyPond: c = ottava 3, c' = 4, c'' = 5, c, = 2."""
     return 3 + marks.count("'") - marks.count(",")
 
 

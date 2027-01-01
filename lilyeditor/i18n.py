@@ -4,7 +4,7 @@ from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QDockWidget, QLabel, QMenu, QPushButton, QTabWidget, QGroupBox, QCheckBox, QSpinBox, QLineEdit, QTableWidget, QComboBox
 
 EN = {
-"Messaggi LilyPond": "LilyPond messages", "Pronto": "Ready", "Dimensione pulsanti:": "Button size:",
+"Messaggi GNU LilyPond": "GNU LilyPond messages", "Pronto": "Ready", "Dimensione pulsanti:": "Button size:",
 "&Nuovo": "&New", "Nuovo da &Wizard...": "New from &Wizard...", "&Apri": "&Open",
 "Apri dalla cartella del file attuale...": "Open from current file folder...", "File r&ecenti": "R&ecent files",
 "&Salva": "&Save", "Salva &come...": "Save &as...", "&Ricarica documento": "&Reload document",
@@ -23,12 +23,12 @@ EN = {
 "&Reindenta tutto il file": "&Reindent whole file", "&Pulisci durate ridondanti": "&Clean redundant durations",
 "&Converti voce: relative/assoluto...": "&Convert voice: relative/absolute...", "Vai a &parentesi corrispondente": "Go to matching &bracket",
 "🔎 &Cerca...": "🔎 &Find...", "Cerca successi&vo": "Find &next", "Cerca &precedente": "Find &previous",
-"⚙ &Impostazioni...": "⚙ &Settings...", "&Compila": "&Build", "&Compila LilyPond": "&Compile LilyPond",
+"⚙ &Impostazioni...": "⚙ &Settings...", "&Compila": "&Build", "&Compila GNU LilyPond": "&Compile GNU LilyPond",
 "Aggiorna con &convert-ly": "Update with &convert-ly", "🔄 &Rigenera indice pagine": "🔄 &Regenerate page index",
 "&Visualizza": "&View", "📊 &Barra-sequencer": "📊 &Bar sequencer", "🔍 &Lente d'ingrandimento PDF": "🔍 PDF &magnifier",
 "📖 Pagine affiancate": "📖 Side-by-side pages", "Confronta con PDF...": "Compare with PDF...",
 "&Documenti": "&Documents", "&Sessioni": "&Sessions", "A&iuto": "&Help", "📕 &Manuale GalileVi": "📕 GalileVi &Manual",
-"⌨ &Comandi da tastiera": "⌨ &Keyboard shortcuts", "📖 &Documentazione LilyPond": "📖 LilyPond &Documentation",
+"⌨ &Comandi da tastiera": "⌨ &Keyboard shortcuts", "📖 &Documentazione GNU LilyPond": "📖 GNU LilyPond &Documentation",
 "ℹ &Informazioni su GalileVi": "ℹ &About GalileVi", "☕ &Sostieni GalileVi": "☕ &Support GalileVi",
 "Offerta su Ko-fi": "Donate on Ko-fi", "File modificato esternamente": "File modified externally",
 "Mantieni versione attuale": "Keep current version", "Ricarica file": "Reload file",
@@ -112,7 +112,7 @@ EN.update({
 "Rimuovi i pdf individuali dei singoli brani": "Remove individual piece PDFs",
 "Rigenera indice pagine (1-3 min)": "Regenerate page index (1-3 min)",
 "Attiva/Disattiva Point & Click": "Enable/Disable Point & Click",
-"Compila LilyPond (Ctrl+M)": "Compile LilyPond (Ctrl+M)",
+"Compila GNU LilyPond (Ctrl+M)": "Compile GNU LilyPond (Ctrl+M)",
 "Inserisci/Vai al blocco \\paper": "Insert/Go to \\paper block",
 "Stampa PDF": "Print PDF", "Vai alla pagina (Invio per confermare)": "Go to page (Enter to confirm)",
 "Pagina precedente": "Previous page", "Pagina successiva": "Next page",
@@ -123,16 +123,16 @@ EN.update({
 EN.update({
 "Impostazioni GalileVi": "GalileVi Settings", "Generale": "General", "Aspetto": "Appearance",
 "Dimensione testo Finestre e Menu:": "Window and menu text size:",
-"Dimensione testo Codice LilyPond:": "LilyPond code text size:", "Carattere dell'Editor:": "Editor font:",
+"Dimensione testo Codice GNU LilyPond:": "GNU LilyPond code text size:", "Carattere dell'Editor:": "Editor font:",
 "ogni": "every", "Autocompilazione dopo:": "Auto-compile after:", "Tema:": "Theme:",
 "Personalizza editor...": "Customise editor...", "Personalizza interfaccia...": "Customise interface...",
 "Salva tema come...": "Save theme as...", "Elimina tema": "Delete theme", "Esporta...": "Export...",
 "Applica e Salva": "Apply and Save", "Impostazioni aggiornate con successo.": "Settings updated successfully.",
 })
 EN.update({
-"LilyPond e PDF": "LilyPond and PDF", "Importa...": "Import...",
+"GNU LilyPond e PDF": "GNU LilyPond and PDF", "Importa...": "Import...",
 "Dimensioni Pulsanti": "Button sizes", "Piccola": "Small", "Normale": "Normal", "Grande": "Large",
-"Eseguibile LilyPond": "LilyPond executable", "Eseguibile:": "Executable:", "Sfoglia...": "Browse...",
+"Eseguibile GNU LilyPond": "GNU LilyPond executable", "Eseguibile:": "Executable:", "Sfoglia...": "Browse...",
 "Versione:": "Version:", "Rileva versioni": "Detect versions",
 "Cartella inclusioni (gui.ly)": "Include folder (gui.ly)", "Cartella:": "Folder:",
 "Visualizzatore PDF e MIDI": "PDF and MIDI viewer", "Margine barra MIDI (px):": "MIDI bar margin (px):",

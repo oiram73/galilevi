@@ -1,4 +1,4 @@
-"""Importatore MIDI -> LilyPond in Python puro (solo mido, gia' in GalileVi).
+"""Importatore MIDI -> GNU LilyPond in Python puro (solo mido, gia' in GalileVi).
 
 Approccio "greedy" con quantizzazione su griglia LCM(2,3,4):
 - riconosce le terzine (approssimate come 8*2/3, 4*2/3)
@@ -27,7 +27,7 @@ def _get_lcm(a, b):
 
 
 def _dur_to_lily(d_ticks, tpb):
-    """Converte una durata in tick in una stringa di durata LilyPond."""
+    """Converte una durata in tick in una stringa di durata GNU LilyPond."""
     if tpb <= 0:
         return '4'
     ratio = d_ticks / tpb
@@ -71,11 +71,11 @@ def _dur_terzi_to_base(k):
 
 
 def _pitch_to_lily(midi_note):
-    """Converte un numero MIDI in nome LilyPond con ottava assoluta."""
+    """Converte un numero MIDI in nome GNU LilyPond con ottava assoluta."""
     octave = midi_note // 12 - 1
     pc = midi_note % 12
     name = _PITCH_NAMES[pc]
-    # LilyPond: c4 = DO centrale, c' = DO un'ottava sopra
+    # GNU LilyPond: c4 = DO centrale, c' = DO un'ottava sopra
     if octave == 4:
         return name
     if octave == 5:
@@ -161,7 +161,7 @@ def _group_tuplets(items, tpb):
 
 
 def convert_midi_to_lilypond(midi_path, clef="treble_8", octave_shift=1):
-    """Converte un file MIDI in codice LilyPond. Ritorna una stringa.
+    """Converte un file MIDI in codice GNU LilyPond. Ritorna una stringa.
 
     clef: "treble" (strumenti in suono reale), "treble_8" (chitarra, scrittura
           un'ottava sopra il suono), "bass" (basso), ecc.

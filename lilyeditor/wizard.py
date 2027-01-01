@@ -7,7 +7,7 @@ from PyQt6.QtCore import Qt
 
 
 # Traduzione delle note naturali per lingua.
-# Deve corrispondere a \\language "..." di LilyPond.
+# Deve corrispondere a \\language "..." di GNU LilyPond.
 LANG_NOTES = {
     "english":    {"c": "c",   "d": "d",   "e": "e",   "f": "f",
                    "g": "g",   "a": "a",   "b": "b"},
@@ -60,7 +60,7 @@ def translate_notes(code, lang):
 
 
 
-# Catalogo strumenti: (etichetta, clef LilyPond, tipo_template)
+# Catalogo strumenti: (etichetta, clef GNU LilyPond, tipo_template)
 #   "standard" -> uno staff, 1 voce
 #   "chitarra" -> staff treble_8, N voci + blocco `dita`
 INSTRUMENT_CATALOG = [
@@ -90,7 +90,7 @@ INSTRUMENT_CATALOG = [
     ]),
 ]
 
-# Mapping label -> General MIDI instrument (nome LilyPond).
+# Mapping label -> General MIDI instrument (nome GNU LilyPond).
 # Usato per generare `midiInstrument` coerente con `instrumentName`.
 # Riferimento GM: https://www.midi.org/specifications-old/item/gm-level-1-sound-set
 MIDI_INSTRUMENTS = {
@@ -116,7 +116,7 @@ def _gm_instrument(label):
 
 
 def _sanitize(name):
-    """Nome variabile LilyPond: parte minuscola, CamelCase interno."""
+    """Nome variabile GNU LilyPond: parte minuscola, CamelCase interno."""
     parts = []
     for w in name.split():
         cleaned = "".join(c for c in w if c.isalnum())
@@ -398,7 +398,7 @@ class ScoreWizardDialog(QDialog):
         code += "}\n\n"
 
         # Variabili musicali per ciascuna parte.
-        # NOTA: LilyPond NON accetta cifre nei nomi di variabili, uso lettere.
+        # NOTA: GNU LilyPond NON accetta cifre nei nomi di variabili, uso lettere.
         import string
         letters = string.ascii_lowercase
         part_meta = []

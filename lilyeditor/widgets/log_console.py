@@ -1,4 +1,4 @@
-"""Console dei messaggi LilyPond con evidenziazione degli errori cliccabili."""
+"""Console dei messaggi GNU LilyPond con evidenziazione degli errori cliccabili."""
 import re
 
 from PyQt6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QTextCursor
@@ -47,7 +47,7 @@ class LogConsole(QPlainTextEdit):
         cursor.select(QTextCursor.SelectionType.BlockUnderCursor)
         text = cursor.selectedText()
 
-        # Formato LilyPond tipico:
+        # Formato GNU LilyPond tipico:
         #   /path/to/file.ly:LINE:COL: errore: ...
         #   /path/to/file.ly:LINE: errore: ...
         # Proviamo a estrarre il path (assoluto o relativo).

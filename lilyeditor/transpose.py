@@ -1,4 +1,4 @@
-"""Trasposizione di note in un file LilyPond."""
+"""Trasposizione di note in un file GNU LilyPond."""
 
 import os
 import re

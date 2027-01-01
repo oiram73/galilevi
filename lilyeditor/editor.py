@@ -1,5 +1,5 @@
 """
-Editor di testo con syntax highlighting per LilyPond
+Editor di testo con syntax highlighting per GNU LilyPond
 """
 
 import re
@@ -182,7 +182,7 @@ class LilyPondEditor(QPlainTextEdit):
         self.reload_theme()
         
         self.setPlaceholderText(
-            "Scrivi qui il tuo codice LilyPond...\n\n"
+            "Scrivi qui il tuo codice GNU LilyPond...\n\n"
             "Esempio:\n"
             "\\version \"2.24.0\"\n"
             "\\relative c' {\n"
@@ -1329,7 +1329,7 @@ class LilyPondEditor(QPlainTextEdit):
         QTimer.singleShot(250, _do)
 
     def reindent_document(self):
-        """Reindenta TUTTO il documento secondo la struttura LilyPond,
+        """Reindenta TUTTO il documento secondo la struttura GNU LilyPond,
         usando ly.indent (lo stesso motore di Frescobaldi).
         Ritorna il numero di righe cambiate."""
         try:
@@ -1380,7 +1380,7 @@ class LilyPondEditor(QPlainTextEdit):
 
     @staticmethod
     def _lily_col_to_char_index(text, col):
-        """LilyPond conta la posizione in BYTE (utf-8); Python indicizza in
+        """GNU LilyPond conta la posizione in BYTE (utf-8); Python indicizza in
         CARATTERI. Su righe che contengono accenti o simboli non-ASCII i due
         indici divergono e il cursore finisce spostato di una o piu' posizioni.
         Qui convertiamo l'offset in byte nell'indice di carattere corretto."""
@@ -1587,7 +1587,7 @@ class LilyPondEditor(QPlainTextEdit):
                 # (ritornelli, indicazioni ricorrenti...). La posizione del
                 # cursore non dice nulla su QUALE occorrenza corrisponde al
                 # punto cliccato sul PDF; la riga della nota piu' vicina
-                # (calcolata da LilyPond stesso) invece si', quindi scegliamo
+                # (calcolata da GNU LilyPond stesso) invece si', quindi scegliamo
                 # l'occorrenza sulla riga sorgente piu' vicina a quell'ancora.
                 best_match = min(
                     matches,
@@ -1650,7 +1650,7 @@ class LilyPondEditor(QPlainTextEdit):
         if start_idx < end_idx:
             word = block_text[start_idx:end_idx]
             if pos_in_block == end_idx:
-                # Se e' una nota LilyPond (a, fs, bes, a'4, c\fermata...),
+                # Se e' una nota GNU LilyPond (a, fs, bes, a'4, c\fermata...),
                 # duplica SOLO il pitch base senza ottava ne' durata.
                 m_note = re.match(r'^([a-g][a-z]*)', word)
                 if m_note:

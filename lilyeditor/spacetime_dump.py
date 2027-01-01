@@ -1,5 +1,5 @@
 """
-Estrazione della mappa esatta tick-MIDI -> (x, y) da LilyPond.
+Estrazione della mappa esatta tick-MIDI -> (x, y) da GNU LilyPond.
 """
 import os
 import re
@@ -226,7 +226,7 @@ def extract_spacetime(ly_path, cache_dir=None):
 
     lilypond = _find_lilypond()
     if not lilypond:
-        raise RuntimeError("LilyPond non trovato")
+        raise RuntimeError("GNU LilyPond non trovato")
 
     tmpdir = Path(tempfile.mkdtemp())
     out_dump = Path("/tmp/galilevi_spacetime.out")
@@ -245,7 +245,7 @@ def extract_spacetime(ly_path, cache_dir=None):
         )
 
         if result.returncode != 0:
-            raise RuntimeError(f"LilyPond errore: {result.stderr[-500:]}")
+            raise RuntimeError(f"GNU LilyPond errore: {result.stderr[-500:]}")
 
         if not out_dump.exists():
             raise RuntimeError("File di dump non creato")
@@ -293,7 +293,7 @@ def extract_spacetime(ly_path, cache_dir=None):
             note_events = [(e["tick"], e["x"], e["y"])
                            for e in sys_ev if e["name"] == "NoteHead"]
             # BarLine come punti di ancoraggio per l'interpolazione X
-            # (LilyPond spazia le misure uniformemente, le note otticamente)
+            # (GNU LilyPond spazia le misure uniformemente, le note otticamente)
             barline_events = sorted(set(
                 (e["tick"], e["x"]) for e in sys_ev if e["name"] == "BarLine"
             ))

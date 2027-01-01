@@ -1,5 +1,5 @@
 """
-Parser LilyPond basato su python-ly.
+Parser GNU LilyPond basato su python-ly.
 
 Estrae da un file .ly una lista di eventi musicali con:
   - posizione (line, col)
@@ -59,7 +59,7 @@ def parse_text(text):
             _line_starts.append(_i + 1)
 
     # Riferimento mutabile a "ultima durata esplicita" (usato per
-    # l'ereditarieta' delle durate implicite, come fa LilyPond).
+    # l'ereditarieta' delle durate implicite, come fa GNU LilyPond).
     nonlocal_last = {"v": 1.0}
 
     events = []

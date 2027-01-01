@@ -1,5 +1,5 @@
 """
-page_indexer.py — Indice pagina -> file per progetti LilyPond multi-file (\\include).
+page_indexer.py — Indice pagina -> file per progetti GNU LilyPond multi-file (\\include).
 
 Costruisce una mappa che dice "le pagine da N a M del PDF combinato
 appartengono al file X", per instradare correttamente i click (sul testo o
@@ -9,7 +9,7 @@ via cloud).
 
 Strategia: compiliamo UNA VOLTA un wrapper temporaneo in una cartella di
 sistema (mai dentro il progetto), con \\pointAndClickOn forzato, e leggiamo
-i link "textedit:" che LilyPond genera pagina per pagina. Questi link
+i link "textedit:" che GNU LilyPond genera pagina per pagina. Questi link
 puntano esattamente al file sorgente che ha generato ogni nota, quindi la
 mappa e' precisa al 100% e non richiede alcuna ipotesi sui titoli o sugli
 header dei singoli file.
@@ -298,17 +298,17 @@ def _count_pages_from_wrapper(master_path, include_path, master_dir, log=None, s
     lilypond_cmd = _get_lilypond_cmd()
     if not os.path.exists(lilypond_cmd):
         if log:
-            log(f"LilyPond non trovato in {lilypond_cmd}")
+            log(f"GNU LilyPond non trovato in {lilypond_cmd}")
         return None
 
     with tempfile.TemporaryDirectory(prefix="lily_pageindex_") as tmp:
         wrapper_path = os.path.join(tmp, "wrapper.ly")
         # Copia master + tutti gli include nella tmp dir con strip di
-        # \\bookOutputName / \\bookOutputSuffix. Cosi' LilyPond genera
+        # \\bookOutputName / \\bookOutputSuffix. Cosi' GNU LilyPond genera
         # wrapper.pdf (o wrapper-1.pdf, ...) invece di N PDF con nomi
         # custom.
         # Il wrapper referenzia il master originale con path assoluto,
-        # e passa -I master_dir a LilyPond, cosi' gli \include con
+        # e passa -I master_dir a GNU LilyPond, cosi' gli \include con
         # sottocartelle (es. "10Duo/02Duetto.ly") vengono risolti.
         master_abs = os.path.abspath(master_path)
         with open(wrapper_path, "w", encoding="utf-8") as f:
