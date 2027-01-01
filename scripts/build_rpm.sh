@@ -32,7 +32,7 @@ License: GPL-3.0-or-later
 URL: https://github.com/oiram73/galilevi
 BuildArch: noarch
 Requires: python3, python3-pyqt6, python3-pymupdf, python3-pillow
-Recommends: lilypond, fluidsynth
+Recommends: lilypond, fluidsynth, google-noto-color-emoji-fonts
 %description
 GalileVi is a free LilyPond editor with PDF point-and-click, MIDI playback,
 bar-sequencer and fingering tools.
