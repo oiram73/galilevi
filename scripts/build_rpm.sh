@@ -12,11 +12,14 @@ mkdir -p "$WORK/stage/opt/GalileVi" "$WORK/stage/usr/bin" "$WORK/stage/usr/share
 for item in main.py requirements.txt gui.ly README.md MANUALE.md MANUAL.md LICENSE VERSION splash.jpg galilevi_icon.png galilevi.desktop lilyeditor scripts; do
   cp -r "$SRC/$item" "$WORK/stage/opt/GalileVi/"
 done
+mkdir -p "$WORK/stage/opt/GalileVi/vendor" "$WORK/vendor_dl"
+python3 -m pip download --no-deps --dest "$WORK/vendor_dl" "mido>=1.3"
+python3 -c "import glob,zipfile,sys; zipfile.ZipFile(glob.glob(sys.argv[1])[0]).extractall(sys.argv[2])" "$WORK/vendor_dl/mido-*.whl" "$WORK/stage/opt/GalileVi/vendor"
 find "$WORK/stage/opt/GalileVi" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 find "$WORK/stage/opt/GalileVi" -name '*.pyc' -delete
 find "$WORK/stage/opt/GalileVi" -name '*.bak*' -delete
 printf '%s
-' '#!/bin/bash' 'export GALILEVI_INSTALLED=1' 'cd /opt/GalileVi || exit 1' 'exec python3 main.py "$@"' > "$WORK/stage/usr/bin/galilevi"
+' '#!/bin/bash' 'export GALILEVI_INSTALLED=1' 'export PYTHONPATH=/opt/GalileVi/vendor' 'cd /opt/GalileVi || exit 1' 'exec python3 main.py "$@"' > "$WORK/stage/usr/bin/galilevi"
 chmod 755 "$WORK/stage/usr/bin/galilevi"
 cp "$SRC/galilevi.desktop" "$WORK/stage/usr/share/applications/galilevi.desktop"
 cp "$SRC/galilevi_icon.png" "$WORK/stage/usr/share/icons/hicolor/256x256/apps/galilevi_icon.png"
@@ -28,7 +31,7 @@ Summary: LilyPond editor designed with particular attention to classical guitar
 License: GPL-3.0-or-later
 URL: https://github.com/oiram73/galilevi
 BuildArch: noarch
-Requires: python3, python3-pyqt6, python3-pymupdf, python3-mido, python3-pillow
+Requires: python3, python3-pyqt6, python3-pymupdf, python3-pillow
 Recommends: lilypond, fluidsynth
 %description
 GalileVi is a free LilyPond editor with PDF point-and-click, MIDI playback,
