@@ -61,6 +61,8 @@ jobs:
             label: windows
           - os: macos-latest
             label: macos
+          - os: macos-15-intel
+            label: macos-intel
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -87,8 +89,8 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path dist/GalileVi -DestinationPath GalileVi-windows.zip
       - name: Package macOS
-        if: matrix.label == 'macos'
-        run: ditto -c -k --sequesterRsrc --keepParent dist/GalileVi.app GalileVi-macos.zip
+        if: startsWith(matrix.label, 'macos')
+        run: ditto -c -k --sequesterRsrc --keepParent dist/GalileVi.app GalileVi-${{ matrix.label }}.zip
       - name: Build Windows installer
         if: matrix.label == 'windows'
         shell: pwsh
