@@ -63,7 +63,7 @@ Section: sound
 Priority: optional
 Architecture: all
 Installed-Size: ${INSTALLED_KB}
-Depends: python3, python3-pyqt6, python3-fitz | python3-pymupdf, python3-mido, python3-pil, fonts-noto-color-emoji
+Depends: python3, python3-pyqt6, python3-fitz | python3-pymupdf, python3-mido, python3-pil, fonts-noto-color-emoji, fonts-dejavu-core
 Recommends: lilypond, fluidsynth, python3-rtmidi
 Suggests: timidity
 Maintainer: ${MAINTAINER}

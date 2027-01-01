@@ -264,7 +264,16 @@ def _render_emoji(emoji: str, color: str, size: int = 32):
     if text and not fm.inFontUcs4(ord(text[0])):
         text = _EMOJI_TO_SYMBOL.get(emoji, "?")
         if text and not fm.inFontUcs4(ord(text[0])):
-            text = "?"
+            for cand in ("DejaVu Sans", "Noto Sans Symbols 2", "Noto Sans Symbols", "Symbola", "Noto Sans"):
+                if cand in fams:
+                    _f2 = QFont()
+                    _f2.setFamily(cand)
+                    _f2.setPixelSize(max(8, int(size * 0.75)))
+                    if QFontMetrics(_f2).inFontUcs4(ord(text[0])):
+                        f = _f2
+                        break
+            else:
+                text = "?"
     pm = QPixmap(size, size)
     pm.fill(Qt.GlobalColor.transparent)
     painter = QPainter(pm)
