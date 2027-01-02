@@ -7876,6 +7876,8 @@ scoreAGuitarVoiceOne = \relative c' {
         buttons.addWidget(apply_btn)
         buttons.addWidget(cancel_btn)
         form.addRow(buttons)
+        from .i18n import translate_widget
+        translate_widget(dialog)
         def collect():
             return {
                 "left_size": spins["left_size"].value(),
