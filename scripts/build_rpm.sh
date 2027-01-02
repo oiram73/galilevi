@@ -31,7 +31,10 @@ Summary: LilyPond editor designed with particular attention to classical guitar
 License: GPL-3.0-or-later
 URL: https://github.com/oiram73/galilevi
 BuildArch: noarch
-Requires: python3, python3dist(pyqt6), python3dist(pymupdf), python3dist(pillow)
+Requires: python3
+Requires: (python3dist(pyqt6) or python313-PyQt6 or python314-PyQt6)
+Requires: (python3dist(pymupdf) or python313-PyMuPDF or python314-PyMuPDF)
+Requires: (python3dist(pillow) or python313-Pillow or python314-Pillow)
 Recommends: lilypond, fluidsynth, google-noto-color-emoji-fonts, dejavu-sans-fonts
 %description
 GalileVi is a free LilyPond editor with PDF point-and-click, MIDI playback,
